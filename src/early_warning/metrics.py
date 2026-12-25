@@ -36,6 +36,9 @@ def ranked(y: np.ndarray, score: np.ndarray, w: np.ndarray, share: float) -> dic
         "caught": (w * hit * picked).sum(axis=1),
         "positives": positives,
         "auprc": (w * hit * precision_here).sum(axis=1) / positives,
+        # Share of (leaver, other) pairs in the right order.
+        "auc": (w * hit * ((total - positives)[:, None] - (seen - hits))).sum(axis=1)
+        / (positives * (total - positives)),
     }
 
 
@@ -65,6 +68,7 @@ def weekly_ranking(
             "precision": caught / flagged,
             "recall": caught / positives,
             "auprc": np.mean([p["auprc"] for p in parts], axis=0),
+            "auc": np.mean([p["auc"] for p in parts], axis=0),
         }
     return out
 

@@ -115,18 +115,20 @@ def rule_results(rows: pl.DataFrame, scores: dict[str, np.ndarray]) -> dict:
     best = summarise([shipped], rows, DRAWS)["reached_before_silence"]
     for name, rule in RULES.items():
         block = {}
-        for who in (PLANNER, "random, active only"):
+        for who in (PLANNER, "random, active only", "risk, all enrolled"):
             many, mask = named[who]
             contacts = [replay(rows, s, CAPACITY, mask, rule) for s in many]
             block[who] = summarise(contacts, rows, DRAWS)
         planner = replay(rows, scores[SHIPPED], CAPACITY, is_reachable(rows), rule)
         reached = planner.filter("reached_before_silence")
         nearest = reached.group_by("eid").agg(pl.col("notice").min())["notice"]
-        ours, random = (block[k]["reached_before_silence"] for k in block)
+        ours, random, everyone = (block[k]["reached_before_silence"] for k in block)
         out[name] = {
             "planner": interval(ours),
             "random": interval(random),
+            "risk_all_enrolled": interval(everyone),
             "planner_minus_random": interval(ours - random),
+            "planner_minus_risk_all_enrolled": interval(ours - everyone),
             "shipped_minus_this": interval(best - ours),
             "left_within_28_days": interval(block[PLANNER]["left_within_28_days"]),
             "students_contacted": planner["eid"].n_unique(),

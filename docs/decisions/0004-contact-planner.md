@@ -10,8 +10,8 @@ visible:
 - *wait:* quiet, but no more than classmates, for example over a holiday.
 
 **Why.** On both development runs, at 2% capacity, ranking every enrolled student
-reached fewer leavers before they went silent than ranking active students only: 24%
-against 33% on 2013J, and 22% against 29% on 2014B.
+reached fewer leavers before they went silent than ranking active students only: 23%
+against 33% on 2013J, and 20% against 29% on 2014B.
 
 **What did not help.** Moving the 7-day limit with the class for *contacts* changed
 nothing on that measure. It did help the silent list: on 2013J, 43% of students

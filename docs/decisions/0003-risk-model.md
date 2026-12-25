@@ -13,12 +13,19 @@ logistic regression, and boosted trees.
 
 **Decision.** Logistic regression without the classmate comparisons.
 
-- Boosted trees were no better on either development run. Average precision over all
-  weeks was 0.074 against 0.088 on 2013J, and 0.084 against 0.090 on 2014B.
+- Boosted trees were not better. Their average precision over all weeks was lower on
+  2013J (0.072 against 0.089) and level on 2014B (0.088 against 0.087).
 - Comparing each student with classmates (ranks and gaps within the course and week)
   did not change average precision on either run, so the simpler model ships. The
   comparison is still used to explain a contact in plain words.
 - The model is a list of numbers, so it is saved as JSON and needs no pickle file.
+
+**An input that was removed.** The first version used the number of assessments due so
+far. That number is the same for a whole class, so the model used it to recognise
+courses from the training year. Trained on day 56 alone, it scored an AUC of 0.60 on
+2013J; with the share of due work missed instead, 0.67. The weekly model hardly
+changed (average precision 0.088 to 0.089 on 2013J, 0.090 to 0.087 on 2014B). A test
+now rejects inputs that are constant within a class.
 
 **Trade-off.** Predicted risk drifts between runs. The model predicted too many
 leavers on 2013J and slightly too few on 2014B, so scores are better for ranking than

@@ -16,6 +16,7 @@ import numpy as np
 import polars as pl
 
 from early_warning.data import load
+from early_warning.evaluate import provenance
 from early_warning.features import WEEKS, panel
 
 V1 = Path(__file__).parents[1] / "legacy/v1/feature_engineering.py"
@@ -91,7 +92,11 @@ def main() -> None:
     for c in fast_out.columns:
         np.testing.assert_allclose(fast_out[c].to_numpy(), slow_out[c].to_numpy(), atol=1e-8)
     _, weeks = timed(lambda: panel(tables), max(runs, 5))
+    about = provenance()
     result = {
+        "date": about["date"],
+        "commit": about["commit"],
+        "machine": about["machine"],
         "rows": weekly.height,
         "enrolments": tables.enrolments.height,
         "before_v1_loops": slow,
@@ -100,8 +105,8 @@ def main() -> None:
         "outputs_match": True,
         f"full_pipeline_features_{len(WEEKS)}_weeks": weeks,
     }
-    Path("artifacts").mkdir(exist_ok=True)
-    Path("artifacts/feature_speed.json").write_text(json.dumps(result, indent=2) + "\n")
+    Path("results").mkdir(exist_ok=True)
+    Path("results/feature_speed.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))
 
 

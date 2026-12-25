@@ -34,7 +34,9 @@ def daily_inputs(t: Tables, eids: np.ndarray) -> np.ndarray:
     Decision day T may only read columns before T. The network runs forward in time, so its
     state after day T - 1 cannot depend on anything later.
     """
-    at = pl.DataFrame({"eid": eids, "row": np.arange(len(eids))}, schema_overrides={"eid": pl.Int32})
+    at = pl.DataFrame(
+        {"eid": eids, "row": np.arange(len(eids))}, schema_overrides={"eid": pl.Int32}
+    )
     x = np.zeros((len(eids), DAYS, len(CHANNELS)), dtype=np.float32)
     channel = {c: i for i, c in enumerate(CHANNELS)}
 

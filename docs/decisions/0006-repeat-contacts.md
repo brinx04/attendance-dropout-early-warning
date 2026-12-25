@@ -26,4 +26,9 @@ random grew as well: from 14.3 to 18.6 points on 2013J, and from 11.5 to 17.4 on
 - Limiting contacts to active students matters less with this rule. At 5% capacity it makes
   no clear difference, and at 10% it was slightly worse on 2013J.
 
+**Afterwards, on 2014J.** The rule was fixed first and then scored. It reached 36.3% of
+leavers, against 29.4% with the old rule, and 16.7 points more than random. But ranking every
+enrolled student with the same rule reached 39.1%, so the active-only part of the planner did
+not help there. It is kept, because changing it now would be choosing on the test run.
+
 Decision 4 describes the planner as first built. This note replaces its rule for repeats.

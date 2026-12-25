@@ -92,7 +92,7 @@ def charts(final: dict) -> None:
         f"Share of {run} leavers contacted in time and active again afterwards, with "
         f"{CAPACITY:.0%} of students contacted a week.",
         [(k[0].upper() + k[1:], reach[k]["reached_before_silence"], k == PLANNER) for k in order],
-        40,
+        50,
     )
 
 
@@ -130,13 +130,15 @@ def planner_section(r: dict) -> str:
 def rules_section(r: dict) -> str:
     rows = [
         [name + (" **(used)**" if name == "new students first" else ""), pct(v["planner"]),
-         pct(v["random"]), points(v["planner_minus_random"]),
+         pct(v["random"]), pct(v["risk_all_enrolled"]), points(v["planner_minus_random"]),
+         points(v["planner_minus_risk_all_enrolled"]),
          f"{v['students_contacted']:,} of {v['contacts']:,}", pct(v["left_within_28_days"]),
          f"{v['median_days_from_last_contact_to_leaving']:.0f}"]
         for name, v in r["planner"]["rules"].items()
     ]  # fmt: skip
     head = ["Rule", "Planner: reached before silence", "Random: same rule",
-            "Planner minus random (points)", "Different students, of all contacts",
+            "Risk, all enrolled: same rule", "Planner minus random (points)",
+            "Planner minus risk, all enrolled (points)", "Different students, of all contacts",
             "Contacts who left in 28 days", "Median days from last contact to leaving"]  # fmt: skip
     return table(head, rows)
 
@@ -250,11 +252,11 @@ Target: leaves within 28 days. The top 10% of enrolled students are flagged each
 {planner_section(r)}
 #### Rules for repeat contacts
 
-Capacity {CAPACITY:.0%}. Random contacts to active students follow the same rule each time.
+Capacity {CAPACITY:.0%}. Every column in a row follows the same rule for repeats.
 
 {rules_section(r)}
 A student contacted once, early, may need a second contact later. This data cannot show what a
-second contact is worth, so the first column only counts who was reached at all.
+second contact is worth. The measure only counts who was reached at all.
 
 For leavers the planner reached before silence, the first such contact came a median of
 {first["median"]:.0f} days before leaving (middle half: {first["lower_quartile"]:.0f} to
@@ -320,7 +322,8 @@ fixed.
   improvement on 2014J. They are used in the explanations and the re-engage list.
 - **Moving the 7-day contact limit during breaks** did not reach more leavers on either
   development run.
-- **The planner's gain over plain risk ranking shrank.** At {CAPACITY:.0%} capacity it was {
+- **Contacting only active students did not hold up on 2014J.** The planner's gain over
+  ranking every enrolled student, at {CAPACITY:.0%} capacity, was {
         points(
             dev[0]["planner"]["capacity"][str(CAPACITY)]["risk, all enrolled"]["planner_minus_this"]
         )

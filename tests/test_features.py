@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 import polars as pl
 
 from early_warning.data import Tables
@@ -48,6 +50,7 @@ def test_values_by_hand():
     assert a["mean_score"] == 80  # the mark for day 13 is not back until day 28
     assert features_as_of(tiny(), 28)["mean_score"][0] == 65
     assert b["never_active"] == 1 and b["days_silent"] == 21 + 25
+    assert (a["missed_share"], b["missed_share"]) == (0, 1)
     assert (b["due"], b["missed"], b["missed_latest"], b["mean_score"]) == (2, 2, 1, None)
     assert a["days_silent_rank"] == 0.25 and b["days_silent_rank"] == 0.75
 
@@ -59,6 +62,21 @@ def test_outcomes_by_hand():
     assert day14["leaves_soon"].to_list() == [False, False]  # day 40 is outside [7, 35)
     assert day21["leaves_soon"].to_list() == [True, False]
     assert day21["last_active"].to_list() == [20, None]
+
+
+def test_inputs_do_not_give_away_the_course(tables):
+    """An input shared by a whole class identifies the course and year, not the student."""
+    # Give one course fewer assessments, so a raw count would tell the courses apart.
+    dropped = tables.assessments.filter(pl.col("module") == "BBB", pl.col("due") == 50)
+    uneven = replace(
+        tables,
+        assessments=tables.assessments.join(dropped, on="id_assessment", how="anti"),
+    )
+    rows = features_as_of(uneven, 98)
+    for column in BASIC + RELATIVE:
+        per_class = rows.group_by("module", "run").agg(pl.col(column).n_unique())[column]
+        constant_everywhere = rows[column].n_unique() == 1  # fixed in the small test data
+        assert constant_everywhere or per_class.max() > 1, column
 
 
 def test_group_columns_are_not_inputs():

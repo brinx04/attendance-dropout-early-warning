@@ -13,7 +13,7 @@ SIGNALS = {
     "silence": ["days_silent", "never_active"],
     "activity": ["active_days_7", "active_days_28", "active_share", "clicks_7", "clicks_28"],
     "latest work": ["missed_latest"],
-    "missed work": ["missed", "due"],
+    "missed work": ["missed_share"],
     "late work": ["late_share"],
     "marks": ["mean_score", "has_score"],
 }

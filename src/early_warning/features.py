@@ -29,8 +29,7 @@ BASIC = [
     "active_share",
     "clicks_7",
     "clicks_28",
-    "due",
-    "missed",
+    "missed_share",
     "missed_latest",
     "late_share",
     "mean_score",
@@ -39,6 +38,9 @@ BASIC = [
     "previous_attempts",
     "credits",
 ]
+# Counts for the explanations. Not inputs: how many pieces are due says which course and
+# year this is, not how the student is doing, and that does not carry over to a new run.
+COUNTS = ["due", "missed"]
 CLASS = [  # what is usual on this course this week, for explanations
     "class_days_silent",
     "class_active_share",
@@ -119,7 +121,10 @@ def features_as_of(t: Tables, day: int, activity_delay: int = 0) -> pl.DataFrame
             registered_early=-pl.col("registered").fill_null(0),
         )
         .with_columns(pl.col(zero_if_none).fill_null(0))
-        .with_columns(active_share=pl.col("active_since_start") / day)
+        .with_columns(
+            active_share=pl.col("active_since_start") / day,
+            missed_share=pl.col("missed") / pl.max_horizontal("due", 1),
+        )
     )
 
     def rank(column: str) -> pl.Expr:
@@ -130,7 +135,7 @@ def features_as_of(t: Tables, day: int, activity_delay: int = 0) -> pl.DataFrame
         days_silent_rank=rank("days_silent"),
         active_days_7_rank=rank("active_days_7"),
         clicks_28_rank=rank("clicks_28"),
-        missed_gap=pl.col("missed") - pl.col("missed").mean().over(COURSE),
+        missed_gap=pl.col("missed_share") - pl.col("missed_share").mean().over(COURSE),
         score_gap=(pl.col("mean_score") - pl.col("mean_score").mean().over(COURSE)).fill_null(0),
         class_days_silent=pl.col("days_silent").median().over(COURSE),
         class_active_share=(pl.col("active_days_7") > 0).mean().over(COURSE),
@@ -138,7 +143,7 @@ def features_as_of(t: Tables, day: int, activity_delay: int = 0) -> pl.DataFrame
         class_missed_latest=pl.col("missed_latest").mean().over(COURSE),
         class_mean_score=pl.col("mean_score").mean().over(COURSE),
     )
-    keep = ["eid", "student", *COURSE, "day", "week", *BASIC, *RELATIVE]
+    keep = ["eid", "student", *COURSE, "day", "week", *BASIC, *RELATIVE, *COUNTS]
     return out.select(*keep, *CLASS, *GROUPS).sort("eid")
 
 

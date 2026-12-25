@@ -135,7 +135,9 @@ def health() -> dict[str, str]:
 
 
 @app.post("/plan")
-def plan(body: PlanRequest, request: Request) -> Plan:
+async def plan(body: PlanRequest, request: Request) -> Plan:
+    # Async on purpose: the work is a few milliseconds of pure CPU, and running requests one
+    # after another is faster than letting threads compete. See docs/RESULTS.md, Speed.
     model: Logistic = request.app.state.model
     rows = to_rows(body)
     risk = model.predict(rows)

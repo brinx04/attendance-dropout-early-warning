@@ -1,0 +1,42 @@
+{
+  "before": {
+    "date": "2026-12-25",
+    "commit": "e0423a4",
+    "machine": "Windows AMD64, Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "students_per_request": 250,
+    "clients": 4,
+    "requests": 400,
+    "runs": [
+      {
+        "p50_ms": 34.1,
+        "p95_ms": 46.5,
+        "requests_per_second": 114.7,
+        "errors": 0
+      },
+      {
+        "p50_ms": 34.9,
+        "p95_ms": 48.4,
+        "requests_per_second": 112.2,
+        "errors": 0
+      },
+      {
+        "p50_ms": 34.9,
+        "p95_ms": 48.3,
+        "requests_per_second": 111.9,
+        "errors": 0
+      },
+      {
+        "p50_ms": 33.5,
+        "p95_ms": 45.4,
+        "requests_per_second": 116.0,
+        "errors": 0
+      },
+      {
+        "p50_ms": 29.1,
+        "p95_ms": 42.4,
+        "requests_per_second": 129.5,
+        "errors": 0
+      }
+    ]
+  }
+}

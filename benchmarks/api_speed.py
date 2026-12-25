@@ -5,6 +5,7 @@ uv run python benchmarks/api_speed.py [--runs 3] [--requests 400]
 
 import argparse
 import json
+import os
 import socket
 import statistics
 import subprocess
@@ -77,6 +78,7 @@ def main() -> None:
     server = subprocess.Popen(
         [sys.executable, "-m", "uvicorn", "early_warning.api:app", "--port", str(port),
          "--log-level", "warning"],
+        env=os.environ | {"POLARS_MAX_THREADS": "1"},
     )  # fmt: skip
     try:
         for _ in range(100):

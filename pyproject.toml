@@ -16,6 +16,7 @@ early-warning = "early_warning.cli:main"
 
 [dependency-groups]
 dev = ["pytest", "ruff", "pandas", "pyarrow", "httpx"]
+deep = ["torch>=2.16"]
 
 [build-system]
 requires = ["hatchling"]
@@ -33,3 +34,20 @@ extend-exclude = ["legacy"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "NPY"]
+
+# PyTorch is only for the sequence model comparison: `uv sync --group deep`.
+[[tool.uv.index]]
+name = "pytorch-gpu"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-gpu", marker = "sys_platform == 'win32'" },
+    { index = "pytorch-cpu", marker = "sys_platform != 'win32'" },
+]

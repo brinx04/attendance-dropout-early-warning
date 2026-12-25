@@ -168,6 +168,13 @@ Groups with fewer than 50 leavers are shown but left out of the gaps.
 | disability | N and Y | +1.3 (-4.4 to +7.2) |
 | imd band | 80-100% and 0-20% | +3.2 (-3.8 to +9.3) |
 
+## Sequence model comparison
+
+A small recurrent network (GRU) reads each student's days one by one, up to the day before the
+decision. Settings were chosen on 2013J and 2014B only.
+
+Not measured yet.
+
 ## What did not help
 
 - **Boosted trees** were worse than logistic regression on 2013J and level on 2014B, so logistic

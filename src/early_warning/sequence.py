@@ -118,9 +118,17 @@ class Sequence:
     """GRU over the days before each decision day. Same rows and target as the other models."""
 
     def __init__(
-        self, t: Tables, seed: int, hidden: int = 64, epochs: int = 8, dropout: float = 0.2
+        self,
+        t: Tables,
+        seed: int,
+        hidden: int = 64,
+        epochs: int = 20,
+        dropout: float = 0.2,
+        rate: float = 3e-3,
+        batch: int = 32,
     ) -> None:
-        self.t, self.seed, self.hidden, self.epochs, self.dropout = t, seed, hidden, epochs, dropout
+        self.t, self.seed, self.hidden, self.epochs = t, seed, hidden, epochs
+        self.dropout, self.rate, self.batch = dropout, rate, batch
 
     def _batches(self, rows: pl.DataFrame, size: int, shuffle: np.random.Generator | None):
         """Group rows by enrolment, so each student's days are read once per pass."""
@@ -150,12 +158,12 @@ class Sequence:
         torch.manual_seed(self.seed)
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         self.average = CourseAverage().fit(rows)
-        batches = self._batches(rows, 128, np.random.default_rng(self.seed))
+        batches = self._batches(rows, self.batch, np.random.default_rng(self.seed))
         y = torch.from_numpy(rows["leaves_soon"].to_numpy().astype(np.float32))
         self.network = build_network(self.hidden, self.dropout).to(self.device)
-        steps = self.epochs * -(-rows["eid"].n_unique() // 128)
-        optimiser = torch.optim.AdamW(self.network.parameters(), lr=3e-3, weight_decay=0.01)
-        schedule = torch.optim.lr_scheduler.OneCycleLR(optimiser, 3e-3, total_steps=steps)
+        steps = self.epochs * -(-rows["eid"].n_unique() // self.batch)
+        optimiser = torch.optim.AdamW(self.network.parameters(), lr=self.rate, weight_decay=0.01)
+        schedule = torch.optim.lr_scheduler.OneCycleLR(optimiser, self.rate, total_steps=steps)
         loss = torch.nn.BCEWithLogitsLoss()
         self.network.train()
         for _ in range(self.epochs):

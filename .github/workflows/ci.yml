@@ -20,3 +20,23 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest -q
+
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build -t early-warning .
+      - run: docker run -d --name api -p 8000:8000 early-warning
+      - name: Ask for a plan
+        run: |
+          curl -sf --retry 20 --retry-delay 1 --retry-all-errors localhost:8000/health
+          curl -sf localhost:8000/plan -H 'content-type: application/json' -d '{
+            "week": 8, "capacity": 1, "students": [{
+              "id": "a", "course": "X", "days_without_activity": 2, "active_days_last_7": 1,
+              "active_days_last_28": 4, "active_days_since_start": 20, "clicks_last_7": 12,
+              "clicks_last_28": 60, "assessments_due": 2, "assessments_missed": 1,
+              "assessments_late": 0, "missed_latest": true, "average_mark": 55, "credits": 60
+            }]}' | tee /dev/stderr | grep -q '"contact":\[{"id":"a"'

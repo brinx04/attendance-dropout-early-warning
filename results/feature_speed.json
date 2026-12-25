@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-25",
+  "commit": "0885984",
+  "machine": "Windows AMD64, Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "rows": 1072500,
+  "enrolments": 32500,
+  "before_v1_loops": {
+    "median_s": 13.408,
+    "runs": 3,
+    "all_s": [
+      13.392,
+      13.864,
+      13.408
+    ]
+  },
+  "after_column_operations": {
+    "median_s": 0.084,
+    "runs": 5,
+    "all_s": [
+      0.11,
+      0.087,
+      0.078,
+      0.084,
+      0.082
+    ]
+  },
+  "speedup": 159.6,
+  "outputs_match": true,
+  "full_pipeline_features_27_weeks": {
+    "median_s": 1.106,
+    "runs": 5,
+    "all_s": [
+      1.188,
+      1.106,
+      1.1,
+      1.106,
+      1.082
+    ]
+  }
+}

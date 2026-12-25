@@ -5,16 +5,17 @@ description = "Which students can still be helped this week, and whom should sta
 readme = "README.md"
 requires-python = ">=3.12,<3.14"
 license = "MIT"
-dependencies = ["numpy", "polars", "scikit-learn"]
+dependencies = ["numpy", "polars"]
 
 [project.optional-dependencies]
+train = ["scikit-learn", "matplotlib"]
 api = ["fastapi", "uvicorn"]
 
 [project.scripts]
 early-warning = "early_warning.cli:main"
 
 [dependency-groups]
-dev = ["pytest", "ruff", "matplotlib", "pandas", "pyarrow", "httpx"]
+dev = ["pytest", "ruff", "pandas", "pyarrow", "httpx"]
 
 [build-system]
 requires = ["hatchling"]

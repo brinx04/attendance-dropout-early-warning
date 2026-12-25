@@ -6,8 +6,6 @@ from dataclasses import dataclass, field
 
 import numpy as np
 import polars as pl
-from sklearn.ensemble import HistGradientBoostingClassifier
-from sklearn.linear_model import LogisticRegression
 
 from early_warning.features import BASIC, RELATIVE
 
@@ -62,6 +60,8 @@ class Logistic:
     intercept: float = 0.0
 
     def fit(self, rows: pl.DataFrame) -> Logistic:
+        from sklearn.linear_model import LogisticRegression  # only needed for training
+
         self.average = CourseAverage().fit(rows)
         x = matrix(rows, self.features, self.average)
         self.fill = np.nanmedian(x, axis=0)
@@ -82,14 +82,40 @@ class Logistic:
     def predict(self, rows: pl.DataFrame) -> np.ndarray:
         return 1 / (1 + np.exp(-(self.contributions(rows).sum(axis=1) + self.intercept)))
 
+    def to_dict(self) -> dict:
+        return {
+            "features": self.features,
+            "fill": self.fill.tolist(),
+            "mean": self.mean.tolist(),
+            "scale": self.scale.tolist(),
+            "coef": self.coef.tolist(),
+            "intercept": self.intercept,
+            "course_average": {
+                "cells": [[m, b, rate] for (m, b), rate in sorted(self.average.cells.items())],
+                "blocks": sorted(self.average.blocks.items()),
+                "overall": self.average.overall,
+            },
+        }
+
+    @classmethod
+    def from_dict(cls, d: dict) -> Logistic:
+        a = d["course_average"]
+        average = CourseAverage(
+            {(m, b): rate for m, b, rate in a["cells"]}, dict(a["blocks"]), a["overall"]
+        )
+        arrays = {k: np.array(d[k], dtype=float) for k in ("fill", "mean", "scale", "coef")}
+        return cls(d["features"], average, intercept=d["intercept"], **arrays)
+
 
 @dataclass
 class Boosted:
     features: list[str]
     average: CourseAverage | None = None
-    model: HistGradientBoostingClassifier | None = None
+    model: object = None
 
     def fit(self, rows: pl.DataFrame) -> Boosted:
+        from sklearn.ensemble import HistGradientBoostingClassifier
+
         self.average = CourseAverage().fit(rows)
         self.model = HistGradientBoostingClassifier(
             learning_rate=0.05, max_iter=150, max_leaf_nodes=15, min_samples_leaf=200,

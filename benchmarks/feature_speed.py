@@ -106,7 +106,7 @@ def main() -> None:
         f"full_pipeline_features_{len(WEEKS)}_weeks": weeks,
     }
     Path("results").mkdir(exist_ok=True)
-    Path("results/feature_speed.json").write_text(json.dumps(result, indent=2) + "\n")
+    Path("results/feature_speed.json").write_text(json.dumps(result, indent=2) + "\n", newline="\n")
     print(json.dumps(result, indent=2))
 
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from statistics import median
 
 from early_warning.evaluate import CAPACITY, PLANNER, RESULTS, SHIPPED
 
@@ -174,26 +175,32 @@ def speed_section() -> str:
         )
     path = RESULTS / "api_speed.json"
     if path.exists():
-        a = json.loads(path.read_text(encoding="utf-8"))
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        a = saved["after"]
+        names = {
+            "before": "Before: a thread per request, 20 polars threads",
+            "after": "After: one request at a time, one polars thread",
+        }
+
+        def middle(runs: list[dict], key: str) -> str:
+            values = [r[key] for r in runs]
+            return f"{median(values):.0f} ({min(values):.0f} to {max(values):.0f})"
+
         out.append(
-            f"\n`POST /plan` with {a['students_per_request']} students per request, "
-            f"{a['clients']} client(s) and one server process on the same machine, "
-            f"{a['requests']:,} requests in each of {len(a['runs'])} runs. Commit `{a['commit']}`, "
-            f"{a['date']}.\n\n"
+            f"\n`POST /plan` with {a['students_per_request']} students per request, {a['clients']} "
+            f"clients and one server process on one machine, {a['requests']} requests per run. "
+            f"Median of {len(a['runs'])} runs, with the lowest and highest run in brackets.\n\n"
             + table(
-                ["Run", "Median", "95th percentile", "Requests per second", "Errors"],
+                ["Version", "Commit", "Median ms", "95th percentile ms", "Requests per second",
+                 "Errors"],
                 [
-                    [
-                        i,
-                        f"{x['p50_ms']} ms",
-                        f"{x['p95_ms']} ms",
-                        x["requests_per_second"],
-                        x["errors"],
-                    ]
-                    for i, x in enumerate(a["runs"], 1)
+                    [names[k], f"`{v['commit']}`, {v['date']}",
+                     *(middle(v["runs"], m) for m in ("p50_ms", "p95_ms", "requests_per_second")),
+                     sum(r["errors"] for r in v["runs"])]
+                    for k, v in saved.items()
                 ],
             )
-        )
+        )  # fmt: skip
     return "".join(out) or "Not measured yet.\n"
 
 

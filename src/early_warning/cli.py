@@ -25,6 +25,7 @@ def main() -> None:
     ev = commands.add_parser("evaluate", help="score one or more held-out course runs")
     ev.add_argument("which", choices=["dev", "final", "all"])
     commands.add_parser("report", help="rebuild docs/RESULTS.md and the charts")
+    commands.add_parser("export", help="save the model and the demo data")
     commands.add_parser("all", help="download, evaluate every run, and write the report")
     args = parser.parse_args()
 
@@ -40,6 +41,10 @@ def main() -> None:
         with ProcessPoolExecutor(max_workers=2) as pool:
             for line in pool.map(_evaluate, splits):
                 print(line, flush=True)
+    if args.command in ("export", "all"):
+        from early_warning.export import export
+
+        print(*export(), sep="\n")
     if args.command in ("report", "all"):
         from early_warning.report import write_report
 

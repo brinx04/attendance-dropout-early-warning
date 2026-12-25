@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who should staff contact this week?</title>
+<meta name="description" content="Replay a past university course week by week and see which students an early warning planner would contact.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Who should staff contact this week?</h1>
+    <p>This replays a real past course, week by week. Each week, a model ranks the students who are still active by their chance of leaving. Staff can only contact a few. Choose how many, then reveal what really happened.</p>
+  </header>
+
+  <div class="controls" role="group" aria-label="Replay settings">
+    <div>
+      <label for="week">Week <output id="week-value" for="week"></output></label>
+      <input id="week" type="range" min="2" max="28" value="8">
+    </div>
+    <div>
+      <label for="capacity">Contacts a week: <output id="capacity-value" for="capacity"></output></label>
+      <input id="capacity" type="range" min="1" max="60" value="16">
+    </div>
+    <label class="check"><input id="reveal" type="checkbox"> Reveal what happened</label>
+  </div>
+
+  <p id="summary" class="summary" aria-live="polite">Loading the course…</p>
+
+  <section aria-labelledby="term-title" id="term" hidden>
+    <h2 id="term-title">Over the whole course</h2>
+    <p id="term-text"></p>
+    <div id="bars" class="bars"></div>
+    <p class="note">Reached means contacted at least 7 days before leaving, and active again afterwards. It does not mean the student would have stayed: nobody was really contacted. This course flatters the planner. Across all seven courses, contacting 2% of students a week, it reached 29% against 17% for random active students.</p>
+  </section>
+
+  <section aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact this week</h2>
+    <p class="note">Active in the last 7 days, highest risk first. Nobody is contacted twice within 4 weeks.</p>
+    <div class="scroll"><table id="contact"></table></div>
+  </section>
+
+  <section aria-labelledby="silent-title">
+    <h2 id="silent-title">Re-engage</h2>
+    <p class="note" id="silent-note"></p>
+    <div class="scroll"><table id="silent"></table></div>
+    <button id="more" type="button" hidden></button>
+  </section>
+
+  <footer>
+    <p>Risk is the estimated chance of leaving within 28 days. The signals describe what was seen. They are not causes.</p>
+    <p>One course is a small sample. <a href="https://github.com/brinx04/attendance-dropout-early-warning/blob/main/docs/RESULTS.md">Results on all courses</a> · <a href="https://github.com/brinx04/attendance-dropout-early-warning">Code</a></p>
+    <p>Data: Open University Learning Analytics Dataset, Kuzilek, Hlosta and Zdrahal (2017), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, changed for this page. The data was already anonymous, and the student numbers here are made up.</p>
+  </footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

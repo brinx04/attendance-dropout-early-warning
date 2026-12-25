@@ -70,6 +70,17 @@ def known_before(t: Tables, day: int, activity_delay: int = 0) -> Tables:
     )
 
 
+def with_class_context(rows: pl.DataFrame) -> pl.DataFrame:
+    """Add what is usual on each student's course this week."""
+    return rows.with_columns(
+        class_days_silent=pl.col("days_silent").median().over(COURSE),
+        class_active_share=(pl.col("active_days_7") > 0).mean().over(COURSE),
+        class_active_days_28=pl.col("active_days_28").median().over(COURSE),
+        class_missed_latest=pl.col("missed_latest").mean().over(COURSE),
+        class_mean_score=pl.col("mean_score").mean().over(COURSE),
+    )
+
+
 def features_as_of(t: Tables, day: int, activity_delay: int = 0) -> pl.DataFrame:
     """One row per student still enrolled at the start of `day`."""
     k = known_before(t, day, activity_delay)
@@ -137,12 +148,8 @@ def features_as_of(t: Tables, day: int, activity_delay: int = 0) -> pl.DataFrame
         clicks_28_rank=rank("clicks_28"),
         missed_gap=pl.col("missed_share") - pl.col("missed_share").mean().over(COURSE),
         score_gap=(pl.col("mean_score") - pl.col("mean_score").mean().over(COURSE)).fill_null(0),
-        class_days_silent=pl.col("days_silent").median().over(COURSE),
-        class_active_share=(pl.col("active_days_7") > 0).mean().over(COURSE),
-        class_active_days_28=pl.col("active_days_28").median().over(COURSE),
-        class_missed_latest=pl.col("missed_latest").mean().over(COURSE),
-        class_mean_score=pl.col("mean_score").mean().over(COURSE),
     )
+    out = with_class_context(out)
     keep = ["eid", "student", *COURSE, "day", "week", *BASIC, *RELATIVE, *COUNTS]
     return out.select(*keep, *CLASS, *GROUPS).sort("eid")
 

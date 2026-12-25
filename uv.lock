@@ -124,7 +124,6 @@ source = { editable = "." }
 dependencies = [
     { name = "numpy" },
     { name = "polars" },
-    { name = "scikit-learn" },
 ]
 
 [package.optional-dependencies]
@@ -132,11 +131,14 @@ api = [
     { name = "fastapi" },
     { name = "uvicorn" },
 ]
+train = [
+    { name = "matplotlib" },
+    { name = "scikit-learn" },
+]
 
 [package.dev-dependencies]
 dev = [
     { name = "httpx" },
-    { name = "matplotlib" },
     { name = "pandas" },
     { name = "pyarrow" },
     { name = "pytest" },
@@ -146,17 +148,17 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "fastapi", marker = "extra == 'api'" },
+    { name = "matplotlib", marker = "extra == 'train'" },
     { name = "numpy" },
     { name = "polars" },
-    { name = "scikit-learn" },
+    { name = "scikit-learn", marker = "extra == 'train'" },
     { name = "uvicorn", marker = "extra == 'api'" },
 ]
-provides-extras = ["api"]
+provides-extras = ["train", "api"]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "httpx" },
-    { name = "matplotlib" },
     { name = "pandas" },
     { name = "pyarrow" },
     { name = "pytest" },

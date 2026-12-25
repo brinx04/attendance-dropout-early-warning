@@ -87,7 +87,7 @@ CLAIMS = {
         ),
     ],
     "site/index.html": [
-        f"reached <strong>{value(reach[PLANNER])}%</strong> of the students",
+        f"reached <strong>{value(reach[PLANNER])}%</strong> of future leavers",
         f"<b>{value(reach[PLANNER])}%</b>",
         f"<b>{value(reach['random, active only'])}%</b>",
         f"silent or not, reached {value(reach['risk, all enrolled'])}%",
@@ -96,7 +96,7 @@ CLAIMS = {
     "site/app.js": [
         f"honest: {{ left: {value(leak['honest']['precision_top_10'])}, gone: 0,",
         f"left: {value(kept['precision_top_10'])}, gone: {100 * kept['already_left_top_10']:.0f},",
-        f"but {100 * kept['already_left_top_10']:.0f} of them had already gone",
+        f"but {100 * kept['already_left_top_10']:.0f} of them (grey) had already gone",
     ],
     "site/style.css": [
         f".w-reach {{ width: {80 * reach[PLANNER]['value']:.0f}%; }}",

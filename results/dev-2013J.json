@@ -1,7 +1,7 @@
 {
  "provenance": {
   "date": "2026-12-25",
-  "commit": "041faad",
+  "commit": "81318a4",
   "uncommitted_code": false,
   "machine": "Windows AMD64, Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
   "python": "3.13.13",
@@ -2282,7 +2282,8 @@
     "value": 0.3337801694869995,
     "low": 0.29356569051742554,
     "high": 0.36755106076598165
-   }
+   },
+   "already_left_top_10": 0.0
   },
   "random split": {
    "test_students": 2875,
@@ -2296,7 +2297,8 @@
     "value": 0.3658536672592163,
     "low": 0.3088381141424179,
     "high": 0.4216027855873108
-   }
+   },
+   "already_left_top_10": 0.0
   },
   "students who already left are kept": {
    "test_students": 8842,
@@ -2310,7 +2312,8 @@
     "value": 0.9061086177825928,
     "low": 0.8868778347969055,
     "high": 0.9276018142700195
-   }
+   },
+   "already_left_top_10": 0.8800904977375565
   },
   "whole-term totals as inputs": {
    "test_students": 7463,
@@ -2324,7 +2327,8 @@
     "value": 0.4436997175216675,
     "low": 0.40750670433044434,
     "high": 0.48157237097620964
-   }
+   },
+   "already_left_top_10": 0.0
   },
   "all three mistakes": {
    "test_students": 3431,
@@ -2338,7 +2342,8 @@
     "value": 0.8688046932220459,
     "low": 0.8304093480110168,
     "high": 0.9037901163101196
-   }
+   },
+   "already_left_top_10": 0.8338192419825073
   }
  },
  "stress": {

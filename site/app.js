@@ -24,7 +24,7 @@ const TESTS = {
   kept: {
     left: 96,
     gone: 95,
-    text: "flagged students left. It looks brilliant, but 95 of them had already gone when they were flagged. Nobody could help them.",
+    text: "flagged students left. It looks brilliant, but 95 of them (grey) had already gone when they were flagged. Nobody could help them.",
   },
 };
 

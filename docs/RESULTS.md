@@ -16,7 +16,7 @@ fixed.
 Trained on 2013B, 2013J, 2014B (454,885 student-weeks).
 Tested on 2014J: 8,913 students, 9,275 enrolments,
 225,156 student-weeks, 1,841 leavers.
-Run on 2026-12-25 at commit `041faad`, Python 3.13.13, Windows AMD64, Intel64 Family 6 Model 183 Stepping 1, GenuineIntel.
+Run on 2026-12-25 at commit `81318a4`, Python 3.13.13, Windows AMD64, Intel64 Family 6 Model 183 Stepping 1, GenuineIntel.
 
 ### Ranking students each week
 
@@ -106,13 +106,13 @@ For leavers the planner reached before silence, the first such contact came a me
 Question: on day 56, who will withdraw? Keeping students who already left makes the answer obvious
 for them, which is why that version looks almost perfect.
 
-| Mistake | Test students | AUC | Precision, top 10% |
-| --- | --- | --- | --- |
-| None: scored as staff would use it | 8,792 | 0.673 (0.656 to 0.687) | 27.2% (24.3 to 30.0) |
-| Random split instead of a later course run | 6,563 | 0.694 (0.677 to 0.710) | 36.0% (32.3 to 39.7) |
-| Students who already left are kept | 11,171 | 0.853 (0.845 to 0.859) | 96.2% (94.9 to 97.1) |
-| Whole-term totals used as inputs | 8,792 | 0.921 (0.914 to 0.927) | 63.6% (60.5 to 67.5) |
-| All three mistakes | 8,068 | 0.938 (0.935 to 0.943) | 91.9% (90.1 to 93.8) |
+| Mistake | Test students | AUC | Precision, top 10% | Of the top 10%, already gone by day 56 |
+| --- | --- | --- | --- | --- |
+| None: scored as staff would use it | 8,792 | 0.673 (0.656 to 0.687) | 27.2% (24.3 to 30.0) | 0% |
+| Random split instead of a later course run | 6,563 | 0.694 (0.677 to 0.710) | 36.0% (32.3 to 39.7) | 0% |
+| Students who already left are kept | 11,171 | 0.853 (0.845 to 0.859) | 96.2% (94.9 to 97.1) | 95% |
+| Whole-term totals used as inputs | 8,792 | 0.921 (0.914 to 0.927) | 63.6% (60.5 to 67.5) | 0% |
+| All three mistakes | 8,068 | 0.938 (0.935 to 0.943) | 91.9% (90.1 to 93.8) | 90% |
 
 ### Calibration
 
@@ -203,7 +203,7 @@ All current features for all 27 decision weeks take 1.1 s (median of 5).
 Trained on 2013B (101,958 student-weeks).
 Tested on 2013J: 7,760 students, 7,764 enrolments,
 193,061 student-weeks, 1,297 leavers.
-Run on 2026-12-25 at commit `041faad`, Python 3.13.13, Windows AMD64, Intel64 Family 6 Model 183 Stepping 1, GenuineIntel.
+Run on 2026-12-25 at commit `81318a4`, Python 3.13.13, Windows AMD64, Intel64 Family 6 Model 183 Stepping 1, GenuineIntel.
 
 ### Ranking students each week
 
@@ -293,13 +293,13 @@ For leavers the planner reached before silence, the first such contact came a me
 Question: on day 56, who will withdraw? Keeping students who already left makes the answer obvious
 for them, which is why that version looks almost perfect.
 
-| Mistake | Test students | AUC | Precision, top 10% |
-| --- | --- | --- | --- |
-| None: scored as staff would use it | 7,463 | 0.669 (0.651 to 0.686) | 33.4% (29.4 to 36.8) |
-| Random split instead of a later course run | 2,875 | 0.703 (0.679 to 0.729) | 36.6% (30.9 to 42.2) |
-| Students who already left are kept | 8,842 | 0.846 (0.835 to 0.854) | 90.6% (88.7 to 92.8) |
-| Whole-term totals used as inputs | 7,463 | 0.875 (0.868 to 0.883) | 44.4% (40.8 to 48.2) |
-| All three mistakes | 3,431 | 0.929 (0.920 to 0.936) | 86.9% (83.0 to 90.4) |
+| Mistake | Test students | AUC | Precision, top 10% | Of the top 10%, already gone by day 56 |
+| --- | --- | --- | --- | --- |
+| None: scored as staff would use it | 7,463 | 0.669 (0.651 to 0.686) | 33.4% (29.4 to 36.8) | 0% |
+| Random split instead of a later course run | 2,875 | 0.703 (0.679 to 0.729) | 36.6% (30.9 to 42.2) | 0% |
+| Students who already left are kept | 8,842 | 0.846 (0.835 to 0.854) | 90.6% (88.7 to 92.8) | 88% |
+| Whole-term totals used as inputs | 7,463 | 0.875 (0.868 to 0.883) | 44.4% (40.8 to 48.2) | 0% |
+| All three mistakes | 3,431 | 0.929 (0.920 to 0.936) | 86.9% (83.0 to 90.4) | 83% |
 
 ### Calibration
 
@@ -360,7 +360,7 @@ Groups with fewer than 50 leavers are shown but left out of the gaps.
 Trained on 2013B, 2013J (191,953 student-weeks).
 Tested on 2014B: 6,343 students, 6,666 enrolments,
 159,866 student-weeks, 1,475 leavers.
-Run on 2026-12-25 at commit `041faad`, Python 3.13.13, Windows AMD64, Intel64 Family 6 Model 183 Stepping 1, GenuineIntel.
+Run on 2026-12-25 at commit `81318a4`, Python 3.13.13, Windows AMD64, Intel64 Family 6 Model 183 Stepping 1, GenuineIntel.
 
 ### Ranking students each week
 
@@ -450,13 +450,13 @@ For leavers the planner reached before silence, the first such contact came a me
 Question: on day 56, who will withdraw? Keeping students who already left makes the answer obvious
 for them, which is why that version looks almost perfect.
 
-| Mistake | Test students | AUC | Precision, top 10% |
-| --- | --- | --- | --- |
-| None: scored as staff would use it | 6,211 | 0.651 (0.631 to 0.667) | 37.7% (33.7 to 42.1) |
-| Random split instead of a later course run | 2,583 | 0.687 (0.659 to 0.715) | 39.1% (32.3 to 44.7) |
-| Students who already left are kept | 7,798 | 0.836 (0.826 to 0.848) | 91.0% (88.9 to 92.9) |
-| Whole-term totals used as inputs | 6,211 | 0.865 (0.856 to 0.875) | 49.8% (45.7 to 53.8) |
-| All three mistakes | 3,170 | 0.922 (0.912 to 0.930) | 90.2% (86.5 to 92.9) |
+| Mistake | Test students | AUC | Precision, top 10% | Of the top 10%, already gone by day 56 |
+| --- | --- | --- | --- | --- |
+| None: scored as staff would use it | 6,211 | 0.651 (0.631 to 0.667) | 37.7% (33.7 to 42.1) | 0% |
+| Random split instead of a later course run | 2,583 | 0.687 (0.659 to 0.715) | 39.1% (32.3 to 44.7) | 0% |
+| Students who already left are kept | 7,798 | 0.836 (0.826 to 0.848) | 91.0% (88.9 to 92.9) | 89% |
+| Whole-term totals used as inputs | 6,211 | 0.865 (0.856 to 0.875) | 49.8% (45.7 to 53.8) | 0% |
+| All three mistakes | 3,170 | 0.922 (0.912 to 0.930) | 90.2% (86.5 to 92.9) | 88% |
 
 ### Calibration
 

@@ -1,0 +1,34 @@
+[project]
+name = "early-warning"
+version = "2.0.0"
+description = "Which students can still be helped this week, and whom should staff contact first?"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = "MIT"
+dependencies = ["numpy", "polars", "scikit-learn"]
+
+[project.optional-dependencies]
+api = ["fastapi", "uvicorn"]
+
+[project.scripts]
+early-warning = "early_warning.cli:main"
+
+[dependency-groups]
+dev = ["pytest", "ruff", "matplotlib", "pandas", "pyarrow", "httpx"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/early_warning"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["legacy"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "NPY"]

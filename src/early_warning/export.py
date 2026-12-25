@@ -60,6 +60,15 @@ def fit_shipped(t: Tables) -> tuple[Logistic, pl.DataFrame]:
     return Logistic(BASIC).fit(training_rows(rows, FINAL)), held_out_rows(rows, FINAL)
 
 
+def rounded(value):
+    """Ten significant digits. Beyond that, results depend on how many threads did the sums."""
+    if isinstance(value, float):
+        return float(f"{value:.10g}")
+    if isinstance(value, dict):
+        return {k: rounded(v) for k, v in value.items()}
+    return [rounded(v) for v in value] if isinstance(value, list | tuple) else value
+
+
 def write_json(path: Path, value: dict, **options) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, **options) + "\n", encoding="utf-8", newline="\n")
@@ -71,6 +80,6 @@ def export() -> list[Path]:
     about = {"trained_on": FINAL.train, "target": "leaves within 28 days", **model.to_dict()}
     course = test.filter(pl.col("module") == DEMO_COURSE)
     return [
-        write_json(MODEL, about, indent=1),
+        write_json(MODEL, rounded(about), indent=1),
         write_json(REPLAY, replay_data(course, model), separators=(",", ":")),
     ]

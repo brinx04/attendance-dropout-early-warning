@@ -16,7 +16,7 @@ fixed.
 Trained on 2013B, 2013J, 2014B (454,885 student-weeks).
 Tested on 2014J: 8,913 students, 9,275 enrolments,
 225,156 student-weeks, 1,841 leavers.
-Run on 2026-12-25 at commit `ef5f99c`, Python 3.13.13, Windows AMD64, Intel64 Family 6 Model 183 Stepping 1, GenuineIntel.
+Run on 2026-12-25 at commit `a7f2a23`, Python 3.13.13, Windows AMD64, Intel64 Family 6 Model 183 Stepping 1, GenuineIntel.
 
 ### Ranking students each week
 
@@ -189,7 +189,7 @@ All current features for all 27 decision weeks take 1.1 s (median of 5).
 Trained on 2013B (101,958 student-weeks).
 Tested on 2013J: 7,760 students, 7,764 enrolments,
 193,061 student-weeks, 1,297 leavers.
-Run on 2026-12-25 at commit `f30c4f0`, Python 3.13.13, Windows AMD64, Intel64 Family 6 Model 183 Stepping 1, GenuineIntel.
+Run on 2026-12-25 at commit `a7f2a23`, Python 3.13.13, Windows AMD64, Intel64 Family 6 Model 183 Stepping 1, GenuineIntel.
 
 ### Ranking students each week
 
@@ -333,7 +333,7 @@ Groups with fewer than 50 leavers are shown but left out of the gaps.
 Trained on 2013B, 2013J (191,953 student-weeks).
 Tested on 2014B: 6,343 students, 6,666 enrolments,
 159,866 student-weeks, 1,475 leavers.
-Run on 2026-12-25 at commit `f30c4f0`, Python 3.13.13, Windows AMD64, Intel64 Family 6 Model 183 Stepping 1, GenuineIntel.
+Run on 2026-12-25 at commit `a7f2a23`, Python 3.13.13, Windows AMD64, Intel64 Family 6 Model 183 Stepping 1, GenuineIntel.
 
 ### Ranking students each week
 

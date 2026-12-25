@@ -37,7 +37,7 @@ predicted.
 
 | Group | Leavers | Recall, top 10% | Observed per predicted leaver |
 | --- | --- | --- | --- |
-| Women | 720 | 29.2% (26.2 to 32.1) | 1.04 (0.96 to 1.13) |
+| Women | 720 | 29.2% (26.2 to 32.1) | 1.04 (0.96 to 1.12) |
 | Men | 1,121 | 40.5% (37.7 to 43.1) | 1.00 (0.93 to 1.06) |
 | No declared disability | 1,605 | 35.9% (33.7 to 37.9) | 0.98 (0.93 to 1.02) |
 | Declared disability | 236 | 37.2% (31.3 to 42.3) | 1.37 (1.20 to 1.57) |

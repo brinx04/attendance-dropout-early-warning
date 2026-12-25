@@ -127,6 +127,20 @@ def planner_section(r: dict) -> str:
     return table(head, rows)
 
 
+def rules_section(r: dict) -> str:
+    rows = [
+        [name + (" **(used)**" if name == "new students first" else ""), pct(v["planner"]),
+         pct(v["random"]), points(v["planner_minus_random"]),
+         f"{v['students_contacted']:,} of {v['contacts']:,}", pct(v["left_within_28_days"]),
+         f"{v['median_days_from_last_contact_to_leaving']:.0f}"]
+        for name, v in r["planner"]["rules"].items()
+    ]  # fmt: skip
+    head = ["Rule", "Planner: reached before silence", "Random: same rule",
+            "Planner minus random (points)", "Different students, of all contacts",
+            "Contacts who left in 28 days", "Median days from last contact to leaving"]  # fmt: skip
+    return table(head, rows)
+
+
 def fairness_section(r: dict) -> str:
     rows = [
         [column.replace("_", " "), g, v["leavers"], pct(v["recall"]),
@@ -234,6 +248,14 @@ Target: leaves within 28 days. The top 10% of enrolled students are flagged each
 ### Contact planner
 
 {planner_section(r)}
+#### Rules for repeat contacts
+
+Capacity {CAPACITY:.0%}. Random contacts to active students follow the same rule each time.
+
+{rules_section(r)}
+A student contacted once, early, may need a second contact later. This data cannot show what a
+second contact is worth, so the first column only counts who was reached at all.
+
 For leavers the planner reached before silence, the first such contact came a median of
 {first["median"]:.0f} days before leaving (middle half: {first["lower_quartile"]:.0f} to
 {first["upper_quartile"]:.0f}). This is not a sign of skill: random contacts also land early.

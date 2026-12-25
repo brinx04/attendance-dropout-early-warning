@@ -75,6 +75,10 @@ def test_capacity_and_recent_contacts(client, tables):
         s["contacted_in_last_4_weeks"] = s["id"] in first
     second = [s["id"] for s in client.post("/plan", json=body).json()["contact"]]
     assert len(second) == 3 and not set(first) & set(second)
+    for s in body["students"]:
+        s["contacted_in_last_4_weeks"] = False
+        s["contacted_before"] = s["id"] in first
+    assert [s["id"] for s in client.post("/plan", json=body).json()["contact"]] == second
 
 
 @pytest.mark.parametrize(

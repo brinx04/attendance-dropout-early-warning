@@ -3,7 +3,7 @@ import polars as pl
 import pytest
 
 from early_warning.planner import (
-    COOLDOWN_WEEKS,
+    RULES,
     is_reachable,
     leavers,
     plan_week,
@@ -50,11 +50,29 @@ def test_a_late_feed_does_not_make_everyone_look_silent():
     assert status(rows, feed_delay=7).tolist() == ["contact", "re-engage"]
 
 
-def test_nobody_is_contacted_twice_within_the_cooldown():
+def test_new_students_come_before_repeats():
+    score = np.array([0.9, 0.8, 0.1])
+    everyone, nobody = np.ones(3, bool), np.zeros(3, bool)
+    before = np.array([True, False, False])
+    assert plan_week(score, everyone, nobody, 2, before).tolist() == [1, 2]
+    assert plan_week(score, everyone, nobody, 3, before).tolist() == [1, 2, 0]
+
+
+def test_repeats_start_only_when_everyone_has_had_a_turn():
+    rows = pl.concat([weeks_of(e) for e in range(6)])
+    risk = 1 - rows["eid"].to_numpy() / 10
+    done = replay(rows, risk, share=1 / 6)  # one contact a week, for ten weeks
+    assert done.sort("week")["eid"].to_list() == [0, 1, 2, 3, 4, 5, 0, 1, 2, 3]
+    old = replay(rows, risk, share=1 / 6, rule=RULES["repeat after 4 weeks"])
+    assert old.sort("week")["eid"].to_list() == [0, 1, 2, 3, 0, 1, 2, 3, 0, 1]
+
+
+@pytest.mark.parametrize("rule", RULES.values())
+def test_nobody_is_contacted_twice_within_the_cooldown(rule):
     rows = pl.concat([weeks_of(e) for e in range(4)])
-    done = replay(rows, np.tile([0.9], rows.height), share=0.25)
+    done = replay(rows, np.tile([0.9], rows.height), share=0.25, rule=rule)
     for weeks in done.group_by("eid").agg("week")["week"]:
-        assert (np.diff(sorted(weeks)) >= COOLDOWN_WEEKS).all()
+        assert (np.diff(sorted(weeks)) >= rule.rest_weeks).all()
     assert done.group_by("week").len()["len"].max() == 1
 
 

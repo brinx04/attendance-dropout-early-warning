@@ -6,13 +6,16 @@ export const MIN_NOTICE = 7;
 export function planTerm(replay, capacity, order = (week) => week.students.map((_, i) => i)) {
   const last = new Map();
   return replay.weeks.map((week) => {
-    const chosen = [];
+    // New students first. Earlier contacts only get the places that are left.
+    const fresh = [];
+    const again = [];
     for (const i of order(week)) {
-      if (chosen.length >= capacity) break;
-      const student = week.students[i];
-      const resting = week.week - (last.get(student) ?? -Infinity) < COOLDOWN_WEEKS;
-      if (week.status[i] === "c" && !resting) chosen.push(i);
+      if (week.status[i] !== "c") continue;
+      const before = last.get(week.students[i]);
+      if (before === undefined) fresh.push(i);
+      else if (week.week - before >= COOLDOWN_WEEKS) again.push(i);
     }
+    const chosen = [...fresh, ...again].slice(0, capacity);
     for (const i of chosen) last.set(week.students[i], week.week);
     return { week: week.week, rows: chosen };
   });

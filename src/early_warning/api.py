@@ -44,6 +44,9 @@ class Student(Strict):
     previous_attempts: int = Field(default=0, ge=0, le=20)
     credits: int = Field(ge=0, le=1000)
     contacted_in_last_4_weeks: bool = False
+    contacted_before: bool = Field(
+        default=False, description="Any earlier contact this term. New students come first."
+    )
 
     @model_validator(mode="after")
     def counts_fit_together(self) -> Student:
@@ -115,6 +118,7 @@ def to_rows(body: PlanRequest) -> pl.DataFrame:
             previous_attempts="previous_attempts",
             credits="credits",
             resting="contacted_in_last_4_weeks",
+            contacted_before="contacted_before",
         )
     )
 
@@ -142,7 +146,13 @@ async def plan(body: PlanRequest, request: Request) -> Plan:
     rows = to_rows(body)
     risk = model.predict(rows)
     state = status(rows)
-    contact = plan_week(risk, is_reachable(rows), rows["resting"].to_numpy(), body.capacity)
+    contact = plan_week(
+        risk,
+        is_reachable(rows),
+        rows["resting"].to_numpy(),
+        body.capacity,
+        rows["contacted_before"].to_numpy(),
+    )
     silent = np.flatnonzero(state == REENGAGE)
     silent = silent[np.argsort(-risk[silent], kind="stable")]
     ids = rows["id"]

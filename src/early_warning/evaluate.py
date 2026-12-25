@@ -18,7 +18,7 @@ from early_warning.data import Tables, load
 from early_warning.features import BASIC, GROUPS, WEEKS, add_outcomes, features_as_of, panel
 from early_warning.metrics import calibration, interval, student_weights, weekly_ranking
 from early_warning.models import SEED, Logistic, fit_all, score_all
-from early_warning.planner import REENGAGE, is_reachable, leavers, replay, status, summarise
+from early_warning.planner import REENGAGE, RULES, is_reachable, leavers, replay, status, summarise
 from early_warning.splits import STARTS, Split, held_out_rows, training_rows
 
 RESULTS = Path("results")
@@ -97,12 +97,42 @@ def planner_results(rows: pl.DataFrame, scores: dict[str, np.ndarray]) -> dict:
             name: tidy(r | {"planner_minus_this": best - r["reached_before_silence"]})
             for name, r in results.items()
         }
+    out["rules"] = rule_results(rows, scores)
     contacts = replay(rows, scores[SHIPPED], CAPACITY, is_reachable(rows))
     first = contacts.filter("reached_before_silence").group_by("eid").agg(pl.col("notice").max())
     out["first_contact_days_before_leaving"] = {
         q: float(first["notice"].quantile(v))
         for q, v in {"lower_quartile": 0.25, "median": 0.5, "upper_quartile": 0.75}.items()
     }
+    return out
+
+
+def rule_results(rows: pl.DataFrame, scores: dict[str, np.ndarray]) -> dict:
+    """Compare rules for repeat contacts. Random contacts get the same rule each time."""
+    out = {}
+    named = policies(rows, scores)
+    shipped = replay(rows, scores[SHIPPED], CAPACITY, is_reachable(rows))
+    best = summarise([shipped], rows, DRAWS)["reached_before_silence"]
+    for name, rule in RULES.items():
+        block = {}
+        for who in (PLANNER, "random, active only"):
+            many, mask = named[who]
+            contacts = [replay(rows, s, CAPACITY, mask, rule) for s in many]
+            block[who] = summarise(contacts, rows, DRAWS)
+        planner = replay(rows, scores[SHIPPED], CAPACITY, is_reachable(rows), rule)
+        reached = planner.filter("reached_before_silence")
+        nearest = reached.group_by("eid").agg(pl.col("notice").min())["notice"]
+        ours, random = (block[k]["reached_before_silence"] for k in block)
+        out[name] = {
+            "planner": interval(ours),
+            "random": interval(random),
+            "planner_minus_random": interval(ours - random),
+            "shipped_minus_this": interval(best - ours),
+            "left_within_28_days": interval(block[PLANNER]["left_within_28_days"]),
+            "students_contacted": planner["eid"].n_unique(),
+            "contacts": planner.height,
+            "median_days_from_last_contact_to_leaving": nearest.median(),
+        }
     return out
 
 

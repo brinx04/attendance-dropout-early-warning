@@ -228,7 +228,13 @@ def run_section(r: dict) -> str:
         for n, c in r["calibration"].items()
     ]
     leak = [
-        [LEAKAGE_LABELS[k], f"{v['test_students']:,}", num(v["auc"]), pct(v["precision_top_10"])]
+        [
+            LEAKAGE_LABELS[k],
+            f"{v['test_students']:,}",
+            num(v["auc"]),
+            pct(v["precision_top_10"]),
+            f"{v['already_left_top_10']:.0%}",
+        ]
         for k, v in r["leakage"].items()
     ]
     stress = [
@@ -267,7 +273,18 @@ For leavers the planner reached before silence, the first such contact came a me
 Question: on day 56, who will withdraw? Keeping students who already left makes the answer obvious
 for them, which is why that version looks almost perfect.
 
-{table(["Mistake", "Test students", "AUC", "Precision, top 10%"], leak)}
+{
+        table(
+            [
+                "Mistake",
+                "Test students",
+                "AUC",
+                "Precision, top 10%",
+                "Of the top 10%, already gone by day 56",
+            ],
+            leak,
+        )
+    }
 ### Calibration
 
 {table(["Score", "Calibration error", "Observed / predicted leavers"], cal)}

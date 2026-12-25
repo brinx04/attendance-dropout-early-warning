@@ -45,6 +45,8 @@ old, new = (FINAL["planner"]["rules"][k] for k in ("repeat after 4 weeks", "new 
 women, men = (groups["gender"]["groups"][g] for g in "FM")
 able, disabled = (groups["disability"]["groups"][g] for g in "NY")
 low, high = (f"{100 * reach[PLANNER][k]:.0f}%" for k in ("low", "high"))
+leak = FINAL["leakage"]
+kept = leak["students who already left are kept"]
 
 CLAIMS = {
     "README.md": [
@@ -85,7 +87,20 @@ CLAIMS = {
         ),
     ],
     "site/index.html": [
-        f"it reached {value(reach[PLANNER])}% against {value(reach['random, active only'])}%"
+        f"reached <strong>{value(reach[PLANNER])}%</strong> of future leavers",
+        f"<b>{value(reach[PLANNER])}%</b>",
+        f"<b>{value(reach['random, active only'])}%</b>",
+        f"silent or not, reached {value(reach['risk, all enrolled'])}%",
+        f"<strong>{value(leak['honest']['precision_top_10'])} of every 100</strong>",
+    ],
+    "site/app.js": [
+        f"honest: {{ left: {value(leak['honest']['precision_top_10'])}, gone: 0,",
+        f"left: {value(kept['precision_top_10'])}, gone: {100 * kept['already_left_top_10']:.0f},",
+        f"but {100 * kept['already_left_top_10']:.0f} of them (grey) had already gone",
+    ],
+    "site/style.css": [
+        f".w-reach {{ width: {80 * reach[PLANNER]['value']:.0f}%; }}",
+        f".w-random {{ width: {80 * reach['random, active only']['value']:.0f}%; }}",
     ],
 }
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Who should staff contact this week?</title>
-<meta name="description" content="Replay a past university course week by week and see which students an early warning planner would contact.">
+<meta name="description" content="An early warning planner that finds university students who are likely to leave while they can still be reached. Replay a past course week by week.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -12,46 +12,68 @@
 <main>
   <header>
     <h1>Who should staff contact this week?</h1>
-    <p>This replays a real past course, week by week. Each week, a model ranks the students who are still active by their chance of leaving. Staff can only contact a few. Choose how many, then reveal what really happened.</p>
+    <p class="lead">Contacting only 2% of students a week, this planner reached <strong>36%</strong> of future leavers before they went silent.</p>
+    <div class="bars">
+      <span>Planner</span>
+      <div class="track"><div class="fill planner w-reach"></div><b>36%</b></div>
+      <span>Random active students</span>
+      <div class="track"><div class="fill w-random"></div><b>20%</b></div>
+    </div>
+    <p class="note">Seven courses, October 2014, later than all training data. Ranking every student by the same risk, silent or not, reached 39%. Reached means contacted at least 7 days before leaving, and active again afterwards. Nobody was really contacted, so this does not show that a contact helps.</p>
   </header>
 
-  <div class="controls" role="group" aria-label="Replay settings">
-    <div>
-      <label for="week">Week <output id="week-value" for="week"></output></label>
-      <input id="week" type="range" min="2" max="28" value="8">
+  <section aria-labelledby="test-title">
+    <h2 id="test-title">How a bad test fools you</h2>
+    <p>The same model flags the riskiest tenth of students on day 56. How many of them leave? It depends on whom you count.</p>
+    <fieldset class="switch">
+      <legend class="hidden">How the model is scored</legend>
+      <label><input type="radio" name="test" value="honest" checked><span>Only students still enrolled</span></label>
+      <label><input type="radio" name="test" value="kept"><span>Students who already left kept in</span></label>
+    </fieldset>
+    <div class="flagged">
+      <div id="dots" class="dots" aria-hidden="true"></div>
+      <p id="test-text" aria-live="polite"><strong>27 of every 100</strong> flagged students left. This is what staff would see.</p>
     </div>
-    <div>
-      <label for="capacity">Contacts a week: <output id="capacity-value" for="capacity"></output></label>
-      <input id="capacity" type="range" min="1" max="60" value="16">
+  </section>
+
+  <section aria-labelledby="replay-title">
+    <h2 id="replay-title">Replay a real course</h2>
+    <p>Pick a week and how many students staff can contact. Select a student to see their activity, then reveal what happened.</p>
+    <div class="controls" role="group" aria-label="Replay settings">
+      <div>
+        <label for="week">Week <output id="week-value" for="week"></output></label>
+        <input id="week" type="range" min="2" max="28" value="8">
+      </div>
+      <div>
+        <label for="capacity">Contacts a week: <output id="capacity-value" for="capacity"></output></label>
+        <input id="capacity" type="range" min="1" max="60" value="16">
+      </div>
+      <label class="check"><input id="reveal" type="checkbox"> Reveal what happened</label>
     </div>
-    <label class="check"><input id="reveal" type="checkbox"> Reveal what happened</label>
-  </div>
-
-  <p id="summary" class="summary" aria-live="polite">Loading the course…</p>
-
-  <section aria-labelledby="term-title" id="term" hidden>
-    <h2 id="term-title">Over the whole course</h2>
-    <p id="term-text"></p>
-    <div id="bars" class="bars"></div>
-    <p class="note">Reached means contacted at least 7 days before leaving, and active again afterwards. It does not mean the student would have stayed: nobody was really contacted. This course flatters the planner. Across all seven courses, contacting 2% of students a week, it reached 36% against 20% for random active students.</p>
+    <p id="summary" class="summary" aria-live="polite">Loading the course…</p>
+    <div id="term" hidden>
+      <p id="term-text"></p>
+      <div id="bars" class="bars"></div>
+      <p class="note">One course is a small sample. The figures at the top cover all seven.</p>
+    </div>
   </section>
 
   <section aria-labelledby="contact-title">
-    <h2 id="contact-title">Contact this week</h2>
+    <h3 id="contact-title">Contact this week</h3>
     <p class="note">Active in the last 7 days, highest risk first. Students not contacted before come first.</p>
-    <div class="scroll"><table id="contact"></table></div>
+    <table id="contact"></table>
   </section>
 
   <section aria-labelledby="silent-title">
-    <h2 id="silent-title">Re-engage</h2>
-    <p class="note" id="silent-note"></p>
-    <div class="scroll"><table id="silent"></table></div>
-    <button id="more" type="button" hidden></button>
+    <h3 id="silent-title">Re-engage</h3>
+    <p class="note">Silent for longer than classmates. A contact list for active students would miss them, so they are listed separately.</p>
+    <table id="silent"></table>
+    <button id="more" class="more" type="button" hidden></button>
   </section>
 
   <footer>
     <p>Risk is the estimated chance of leaving within 28 days. The signals describe what was seen. They are not causes.</p>
-    <p>One course is a small sample. <a href="https://github.com/brinx04/attendance-dropout-early-warning/blob/main/docs/RESULTS.md">Results on all courses</a> · <a href="https://github.com/brinx04/attendance-dropout-early-warning">Code</a></p>
+    <p><a href="https://github.com/brinx04/attendance-dropout-early-warning/blob/main/docs/RESULTS.md">All results and limits</a> · <a href="https://github.com/brinx04/attendance-dropout-early-warning">Code</a></p>
     <p>Data: Open University Learning Analytics Dataset, Kuzilek, Hlosta and Zdrahal (2017), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, changed for this page. The data was already anonymous, and the student numbers here are made up.</p>
   </footer>
 </main>

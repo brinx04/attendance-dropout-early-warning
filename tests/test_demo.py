@@ -31,7 +31,7 @@ console.log(JSON.stringify({
 def course(tables):
     model, rows = fit_shipped(tables)
     rows = rows.filter(pl.col("module") == "AAA").sort("week", "eid")
-    return rows, model, replay_data(rows, model)
+    return rows, model, replay_data(rows, model, tables.activity)
 
 
 def python_plan(rows, score, capacity):
@@ -75,7 +75,9 @@ def test_the_page_makes_the_same_plan(course, capacity):
 
 def test_demo_data_holds_no_original_ids_or_personal_details(course):
     rows, _, data = course
-    assert set(data) == {"course", "left", "last_active", "reasons", "weeks"}
+    assert set(data) == {
+        "course", "left", "last_active", "active_days", "reasons", "weeks"
+    }  # fmt: skip
     assert set(data["weeks"][0]) == {"week", "students", "risk", "status", "why"}
     assert len(data["left"]) == rows["eid"].n_unique()
     assert not set(GROUPS) & set(json.dumps(data["reasons"]).split())
@@ -84,6 +86,12 @@ def test_demo_data_holds_no_original_ids_or_personal_details(course):
 def test_published_demo_data_matches_the_page():
     data = json.loads((SITE / "replay.json").read_text(encoding="utf-8"))
     n = len(data["left"])
+    assert len(data["active_days"]) == n and set("".join(data["active_days"])) <= set("01234567")
+    for left, last, active in zip(
+        data["left"], data["last_active"], data["active_days"], strict=True
+    ):
+        if left is not None and last is not None and last >= 0:
+            assert active[last // 7] != "0"  # the strip and the outcome tell the same story
     for w in data["weeks"]:
         assert len(w["students"]) == len(w["risk"]) == len(w["status"]) == len(w["why"])
         assert set(w["status"]) <= set("cwr") and max(w["students"]) < n

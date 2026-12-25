@@ -63,4 +63,6 @@ data to do so. That is a decision for an institution and its students, not for a
   student looks silent and nobody is contacted.
 - Contacting only active students helped on both development runs but not on 2014J, where
   ranking every enrolled student reached 2.8 points more leavers before silence.
+- Boosted trees and a small neural network each reached 2 to 3 points more leavers on 2014J.
+  Neither did clearly better on the development runs, so the simpler model was kept.
 - It has not been tested with real contacts. It cannot say whether contact helps.

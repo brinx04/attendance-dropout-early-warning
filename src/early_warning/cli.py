@@ -24,6 +24,8 @@ def main() -> None:
     commands.add_parser("download", help="fetch and check the data")
     ev = commands.add_parser("evaluate", help="score one or more held-out course runs")
     ev.add_argument("which", choices=["dev", "final", "all"])
+    seq = commands.add_parser("sequence", help="compare the sequence model (needs PyTorch)")
+    seq.add_argument("which", choices=["dev", "final"])
     commands.add_parser("report", help="rebuild docs/RESULTS.md and the charts")
     commands.add_parser("export", help="save the model and the demo data")
     commands.add_parser("all", help="download, evaluate every run, and write the report")
@@ -41,6 +43,11 @@ def main() -> None:
         with ProcessPoolExecutor(max_workers=2) as pool:
             for line in pool.map(_evaluate, splits):
                 print(line, flush=True)
+    if args.command == "sequence":
+        from early_warning.compare_sequence import write_comparison
+
+        for split in {"dev": DEV, "final": (FINAL,)}[args.which]:
+            print(write_comparison(split), flush=True)
     if args.command in ("export", "all"):
         from early_warning.export import export
 

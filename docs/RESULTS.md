@@ -168,10 +168,66 @@ Groups with fewer than 50 leavers are shown but left out of the gaps.
 | disability | N and Y | +1.3 (-4.4 to +7.2) |
 | imd band | 80-100% and 0-20% | +3.2 (-3.8 to +9.3) |
 
+## Sequence model comparison
+
+A small recurrent network (GRU) reads each student's days one by one, up to the day before the
+decision. Settings were chosen on 2013J and 2014B only.
+
+Sequence model: average of 5 seeds, run on NVIDIA GeForce RTX 4060 Laptop GPU with PyTorch 2.16.0+cu132 on 2026-12-25 at commit `64a414c`. Intervals resample students. The spread is between seeds: standard deviation, then lowest to highest. Contacts use the planner's rules at 2% capacity.
+
+| Run | Measure | Model | Result | Difference to shipped | Seed spread |
+| --- | --- | --- | --- | --- | --- |
+| 2013J | ROC-AUC | logistic (own signals) | 0.747 (0.733 to 0.761) |  |  |
+| 2013J | ROC-AUC | boosted trees (+ classmates) | 0.747 (0.735 to 0.759) | -0.000 (-0.007 to 0.008) |  |
+| 2013J | ROC-AUC | sequence model (GRU) | 0.746 (0.734 to 0.760) | -0.000 (-0.009 to 0.008) | 0.004 (0.741 to 0.750) |
+| 2013J | Average precision | logistic (own signals) | 0.089 (0.081 to 0.102) |  |  |
+| 2013J | Average precision | boosted trees (+ classmates) | 0.072 (0.067 to 0.083) | -0.017 (-0.025 to -0.007) |  |
+| 2013J | Average precision | sequence model (GRU) | 0.074 (0.070 to 0.085) | -0.015 (-0.024 to -0.006) | 0.002 (0.071 to 0.077) |
+| 2013J | Recall, top 10% | logistic (own signals) | 36.9% (34.6 to 39.2) |  |  |
+| 2013J | Recall, top 10% | boosted trees (+ classmates) | 32.8% (30.5 to 34.7) | -4.1 (-6.0 to -2.5) |  |
+| 2013J | Recall, top 10% | sequence model (GRU) | 34.3% (32.2 to 36.6) | -2.6 (-4.4 to -0.8) | 0.9 (33.4 to 35.6) |
+| 2013J | Precision, top 10% | logistic (own signals) | 8.6% (8.0 to 9.3) |  |  |
+| 2013J | Precision, top 10% | boosted trees (+ classmates) | 7.7% (7.0 to 8.2) | -1.0 (-1.5 to -0.6) |  |
+| 2013J | Precision, top 10% | sequence model (GRU) | 8.0% (7.4 to 8.6) | -0.6 (-1.0 to -0.2) | 0.2 (7.8 to 8.3) |
+| 2013J | Reached before silence | logistic (own signals) | 39.9% (37.4 to 42.3) |  |  |
+| 2013J | Reached before silence | boosted trees (+ classmates) | 39.6% (37.1 to 42.1) | -0.3 (-2.0 to +1.5) |  |
+| 2013J | Reached before silence | sequence model (GRU) | 40.5% (38.2 to 43.0) | +0.6 (-1.2 to +2.4) | 0.8 (39.6 to 41.6) |
+| 2014B | ROC-AUC | logistic (own signals) | 0.740 (0.728 to 0.751) |  |  |
+| 2014B | ROC-AUC | boosted trees (+ classmates) | 0.753 (0.739 to 0.764) | 0.013 (0.006 to 0.019) |  |
+| 2014B | ROC-AUC | sequence model (GRU) | 0.758 (0.748 to 0.770) | 0.018 (0.010 to 0.026) | 0.001 (0.756 to 0.759) |
+| 2014B | Average precision | logistic (own signals) | 0.087 (0.081 to 0.100) |  |  |
+| 2014B | Average precision | boosted trees (+ classmates) | 0.088 (0.082 to 0.100) | 0.001 (-0.007 to 0.007) |  |
+| 2014B | Average precision | sequence model (GRU) | 0.093 (0.087 to 0.106) | 0.006 (-0.001 to 0.014) | 0.001 (0.091 to 0.095) |
+| 2014B | Recall, top 10% | logistic (own signals) | 29.5% (27.4 to 31.4) |  |  |
+| 2014B | Recall, top 10% | boosted trees (+ classmates) | 31.0% (28.9 to 33.0) | +1.5 (-0.0 to +3.3) |  |
+| 2014B | Recall, top 10% | sequence model (GRU) | 32.1% (29.9 to 34.4) | +2.6 (+1.1 to +4.0) | 0.3 (31.7 to 32.5) |
+| 2014B | Precision, top 10% | logistic (own signals) | 9.3% (8.6 to 10.1) |  |  |
+| 2014B | Precision, top 10% | boosted trees (+ classmates) | 9.8% (9.0 to 10.5) | +0.5 (-0.0 to +1.0) |  |
+| 2014B | Precision, top 10% | sequence model (GRU) | 10.1% (9.3 to 11.0) | +0.8 (+0.3 to +1.3) | 0.1 (10.0 to 10.2) |
+| 2014B | Reached before silence | logistic (own signals) | 37.6% (35.5 to 40.1) |  |  |
+| 2014B | Reached before silence | boosted trees (+ classmates) | 36.9% (34.5 to 39.5) | -0.7 (-2.3 to +0.6) |  |
+| 2014B | Reached before silence | sequence model (GRU) | 38.5% (36.3 to 41.0) | +0.8 (-0.6 to +2.2) | 0.3 (38.1 to 38.7) |
+| 2014J | ROC-AUC | logistic (own signals) | 0.754 (0.743 to 0.766) |  |  |
+| 2014J | ROC-AUC | boosted trees (+ classmates) | 0.760 (0.750 to 0.772) | 0.006 (0.001 to 0.011) |  |
+| 2014J | ROC-AUC | sequence model (GRU) | 0.768 (0.758 to 0.781) | 0.014 (0.008 to 0.019) | 0.002 (0.766 to 0.771) |
+| 2014J | Average precision | logistic (own signals) | 0.097 (0.092 to 0.112) |  |  |
+| 2014J | Average precision | boosted trees (+ classmates) | 0.106 (0.101 to 0.122) | 0.008 (0.003 to 0.013) |  |
+| 2014J | Average precision | sequence model (GRU) | 0.103 (0.098 to 0.117) | 0.006 (0.000 to 0.011) | 0.002 (0.101 to 0.106) |
+| 2014J | Recall, top 10% | logistic (own signals) | 36.1% (34.1 to 37.9) |  |  |
+| 2014J | Recall, top 10% | boosted trees (+ classmates) | 38.0% (36.3 to 40.2) | +2.0 (+0.7 to +3.3) |  |
+| 2014J | Recall, top 10% | sequence model (GRU) | 35.8% (34.2 to 37.6) | -0.2 (-1.4 to +1.3) | 0.6 (35.1 to 36.6) |
+| 2014J | Precision, top 10% | logistic (own signals) | 10.5% (9.8 to 11.4) |  |  |
+| 2014J | Precision, top 10% | boosted trees (+ classmates) | 11.1% (10.4 to 11.9) | +0.6 (+0.2 to +0.9) |  |
+| 2014J | Precision, top 10% | sequence model (GRU) | 10.4% (9.7 to 11.2) | -0.1 (-0.4 to +0.4) | 0.2 (10.2 to 10.6) |
+| 2014J | Reached before silence | logistic (own signals) | 36.3% (34.4 to 38.8) |  |  |
+| 2014J | Reached before silence | boosted trees (+ classmates) | 38.9% (36.7 to 41.0) | +2.6 (+0.9 to +4.1) |  |
+| 2014J | Reached before silence | sequence model (GRU) | 38.4% (36.3 to 40.5) | +2.1 (+0.6 to +3.6) | 0.4 (38.0 to 39.0) |
+
 ## What did not help
 
 - **Boosted trees** were worse than logistic regression on 2013J and level on 2014B, so logistic
-  regression was chosen. On 2014J boosted trees ranked slightly better. The choice was not changed
+  regression was chosen. On 2014J boosted trees ranked slightly better and reached
+  more leavers in time. The choice was not changed
   after seeing that.
 - **Classmate comparisons as inputs** made no difference on the development runs and a small
   improvement on 2014J. They are used in the explanations and the re-engage list.

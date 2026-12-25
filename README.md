@@ -46,6 +46,11 @@ Tested on the October 2014 course runs (2014J), trained only on earlier runs.
   with the old rule, and about 80% of contacted students never withdrew.
 - **Boosted trees** did no better on the development runs, but reached 2.6 points more leavers
   on 2014J. The simpler model was kept, because it was chosen before 2014J was scored.
+- **A neural network was tried too.** A small recurrent network reading each student's days
+  chose contacts no better on the development runs: 40.5% against 39.9% on 2013J and 38.5%
+  against 37.6% on 2014B, with both intervals including zero. So it was not shipped. On 2014J
+  it reached 38.4%, 2.1 points more than the shipped model (0.6 to 3.6).
+  [Details](docs/decisions/0007-sequence-model.md).
 - **Groups:** the model finds fewer of the women who leave than of the men (29% against 41%
   when flagging a tenth of students). It also underestimates risk for disabled students.
   See the [model card](docs/MODEL_CARD.md).
@@ -89,6 +94,8 @@ rebuilds every table and chart.
 
 ```
 uv run pytest                                      # tests; Node is used for the demo test
+uv sync --all-extras --group deep                  # adds PyTorch for the neural network
+uv run early-warning sequence dev                  # a few minutes on a laptop GPU
 uv run python -m http.server 8080 -d site          # the demo, at http://localhost:8080
 docker build -t early-warning . && docker run -p 8000:8000 early-warning   # the API
 ```
@@ -103,6 +110,9 @@ Data 4:170171 (2017), https://doi.org/10.1038/sdata.2017.171, licensed
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The code downloads it from
 [UCI](https://doi.org/10.24432/C5KK69) and checks it against a fixed checksum.
 `site/replay.json` and `model/risk_model.json` are derived from it.
+
+No second public dataset was found with daily activity, recorded leaving dates and a licence
+that allows this use, so the method is untested at other universities.
 
 The data records online activity at a distance-learning university. It has no classroom
 attendance. "Attendance" in the repository name comes from the first version.

@@ -220,6 +220,51 @@ def speed_section() -> str:
     return "".join(out) or "Not measured yet.\n"
 
 
+def sequence_section() -> str:
+    names = {
+        "auc": "ROC-AUC",
+        "auprc": "Average precision",
+        "recall": "Recall, top 10%",
+        "precision": "Precision, top 10%",
+        "reached_before_silence": "Reached before silence",
+    }
+    rows, about = [], {}
+    for run in ("dev-2013J", "dev-2014B", "final-2014J"):
+        path = RESULTS / f"sequence-{run}.json"
+        if not path.exists():
+            continue
+        r = json.loads(path.read_text(encoding="utf-8"))
+        about = r["provenance"]
+        for model, m in r["models"].items():
+            for key, name in names.items():
+                v = m[key]
+                show, gap = (num, num) if key in ("auc", "auprc") else (pct, points)
+                spread = ""
+                if v["seed_sd"] is not None:
+                    low, high = min(v["seeds"]), max(v["seeds"])
+                    spread = (
+                        f"{v['seed_sd']:.3f} ({low:.3f} to {high:.3f})"
+                        if show is num
+                        else f"{100 * v['seed_sd']:.1f} ({100 * low:.1f} to {100 * high:.1f})"
+                    )
+                rows.append([r["split"]["test"], name, model, show(v),
+                             "" if model == SHIPPED else gap(v["minus_shipped"]),
+                             spread])  # fmt: skip
+    if not rows:
+        return "Not measured yet.\n"
+    rows.sort(
+        key=lambda x: (["2013J", "2014B", "2014J"].index(x[0]), list(names.values()).index(x[1]))
+    )
+    return (
+        f"Sequence model: average of {len(v['seeds'])} seeds, run on {about['device']} with "
+        f"PyTorch {about['torch']} on {about['date']} at commit `{about['commit']}`. "
+        "Intervals resample students. The spread is between seeds: standard deviation, "
+        "then lowest to highest. "
+        "Contacts use the planner's rules at 2% capacity.\n\n"
+        + table(["Run", "Measure", "Model", "Result", "Difference to shipped", "Seed spread"], rows)
+    )
+
+
 def run_section(r: dict) -> str:
     s, p, q = r["split"], r["provenance"], r["silence"]
     first = r["planner"]["first_contact_days_before_leaving"]
@@ -330,10 +375,17 @@ fixed.
 ## Held-out run: 2014J
 
 {run_section(final)}
+## Sequence model comparison
+
+A small recurrent network (GRU) reads each student's days one by one, up to the day before the
+decision. Settings were chosen on 2013J and 2014B only.
+
+{sequence_section()}
 ## What did not help
 
 - **Boosted trees** were worse than logistic regression on 2013J and level on 2014B, so logistic
-  regression was chosen. On 2014J boosted trees ranked slightly better. The choice was not changed
+  regression was chosen. On 2014J boosted trees ranked slightly better and reached
+  more leavers in time. The choice was not changed
   after seeing that.
 - **Classmate comparisons as inputs** made no difference on the development runs and a small
   improvement on 2014J. They are used in the explanations and the re-engage list.

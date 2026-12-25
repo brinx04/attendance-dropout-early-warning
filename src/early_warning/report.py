@@ -76,7 +76,7 @@ def charts(final: dict) -> None:
     draw_bars(
         DOCS / "img/leakage.png",
         "The same model looks far better when the evaluation is wrong",
-        f"Share of the 10% flagged on day 56 who withdrew from their course, {run}. Lines: 95% intervals.",
+        f"Share of the 10% flagged on day 56 who withdrew, {run}. Lines: 95% intervals.",
         [
             (LEAKAGE_LABELS[k], v["precision_top_10"], k == "honest")
             for k, v in final["leakage"].items()

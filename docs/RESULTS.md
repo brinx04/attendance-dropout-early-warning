@@ -90,7 +90,8 @@ For leavers the planner reached before silence, the first such contact came a me
 
 ### Common evaluation mistakes
 
-Question: on day 56, who will withdraw later?
+Question: on day 56, who will withdraw? Keeping students who already left makes the answer obvious
+for them, which is why that version looks almost perfect.
 
 | Mistake | Test students | AUC | Precision, top 10% |
 | --- | --- | --- | --- |
@@ -248,7 +249,8 @@ For leavers the planner reached before silence, the first such contact came a me
 
 ### Common evaluation mistakes
 
-Question: on day 56, who will withdraw later?
+Question: on day 56, who will withdraw? Keeping students who already left makes the answer obvious
+for them, which is why that version looks almost perfect.
 
 | Mistake | Test students | AUC | Precision, top 10% |
 | --- | --- | --- | --- |
@@ -391,7 +393,8 @@ For leavers the planner reached before silence, the first such contact came a me
 
 ### Common evaluation mistakes
 
-Question: on day 56, who will withdraw later?
+Question: on day 56, who will withdraw? Keeping students who already left makes the answer obvious
+for them, which is why that version looks almost perfect.
 
 | Mistake | Test students | AUC | Precision, top 10% |
 | --- | --- | --- | --- |

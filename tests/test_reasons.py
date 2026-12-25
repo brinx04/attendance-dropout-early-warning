@@ -1,6 +1,5 @@
 import re
 
-import polars as pl
 import pytest
 
 from early_warning.features import BASIC, GROUPS, add_outcomes, panel

@@ -116,8 +116,8 @@ prediction](https://doi.org/10.3390/info17060581) (Fauszt, 2026).
 ## The first version
 
 [`legacy/v1`](legacy/v1) and the tag `v1-rule-labels` hold the first version. Its label was
-computed from its own inputs, so its perfect scores meant nothing. The origin of its small
-data file is not documented, and no result here uses it.
+computed from its own inputs, so its perfect scores meant nothing. Its small
+data file is synthetic, not real students, and no result here uses it.
 
 ## More
 

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 import numpy as np
 import polars as pl
 
@@ -34,16 +36,37 @@ def status(rows: pl.DataFrame, feed_delay: int = 0) -> np.ndarray:
     )
 
 
+@dataclass(frozen=True)
+class Rule:
+    """When a student may be contacted again."""
+
+    rest_weeks: int = COOLDOWN_WEEKS
+    new_first: bool = True  # earlier contacts only get places that new students leave free
+
+
+RULES = {
+    "new students first": Rule(),
+    "repeat after 8 weeks": Rule(rest_weeks=8, new_first=False),
+    "repeat after 4 weeks": Rule(new_first=False),
+}
+
+
 def plan_week(
-    score: np.ndarray, reachable: np.ndarray, resting: np.ndarray, capacity: int
+    score: np.ndarray,
+    reachable: np.ndarray,
+    resting: np.ndarray,
+    capacity: int,
+    contacted_before: np.ndarray | None = None,
 ) -> np.ndarray:
     """Rows to contact this week, highest score first.
 
-    `resting` marks students contacted in the last few weeks. They are not repeated.
+    `resting` marks students contacted in the last few weeks. They are not repeated yet.
+    `contacted_before` marks students with any earlier contact. They come after new students.
     """
     if capacity < 0:
         raise ValueError("capacity cannot be negative")
-    order = np.argsort(-score, kind="stable")
+    later = np.zeros(len(score), bool) if contacted_before is None else contacted_before
+    order = np.lexsort((-score, later))
     return order[(reachable & ~resting)[order]][:capacity]
 
 
@@ -52,6 +75,7 @@ def replay(
     score: np.ndarray,
     share: float,
     reachable: np.ndarray | None = None,
+    rule: Rule = RULES["new students first"],
 ) -> pl.DataFrame:
     """Run the planner week by week and return every contact with what happened next.
 
@@ -60,12 +84,19 @@ def replay(
     """
     can_reach = np.ones(rows.height, bool) if reachable is None else reachable
     week, eid = rows["week"].to_numpy(), rows["eid"].to_numpy()
-    last_contact = np.full(eid.max() + 1, -COOLDOWN_WEEKS)
+    never = -1000
+    last_contact = np.full(eid.max() + 1, never)
     chosen = []
     for w in np.unique(week):
         here = np.flatnonzero(week == w)
-        resting = w - last_contact[eid[here]] < COOLDOWN_WEEKS
-        contact = plan_week(score[here], can_reach[here], resting, int(share * len(here)))
+        last = last_contact[eid[here]]
+        contact = plan_week(
+            score[here],
+            can_reach[here],
+            w - last < rule.rest_weeks,
+            int(share * len(here)),
+            (last != never) if rule.new_first else None,
+        )
         chosen.append(here[contact])
         last_contact[eid[here[contact]]] = w
     notice = pl.col("left") - pl.col("day")

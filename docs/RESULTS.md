@@ -16,7 +16,7 @@ fixed.
 Trained on 2013B, 2013J, 2014B (454,885 student-weeks).
 Tested on 2014J: 8,913 students, 9,275 enrolments,
 225,156 student-weeks, 1,841 leavers.
-Run on 2026-12-25 at commit `a7f2a23`, Python 3.13.13, Windows AMD64, Intel64 Family 6 Model 183 Stepping 1, GenuineIntel.
+Run on 2026-12-25 at commit `041faad`, Python 3.13.13, Windows AMD64, Intel64 Family 6 Model 183 Stepping 1, GenuineIntel.
 
 ### Ranking students each week
 
@@ -59,33 +59,46 @@ Target: leaves within 28 days. The top 10% of enrolled students are flagged each
 
 | Capacity | Who is contacted | Contacts | Reached before silence | Planner minus this (points) | Reached while active | Contacts who left in 28 days | Contacts who never left |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1% | longest silent first | 2,239 | 3.0% (2.3 to 3.7) | +16.7 (+14.9 to +18.8) | 0.0% (0.0 to 0.0) | 4.5% (3.6 to 5.5) | 87% |
-| 1% | risk, all enrolled | 2,239 | 16.2% (14.5 to 18.0) | +3.4 (+1.9 to +4.9) | 6.4% (5.3 to 7.6) | 14.5% (13.1 to 16.2) | 66% |
-| 1% | random, active only | 2,239 | 9.1% (8.6 to 9.5) | +10.6 (+9.0 to +12.6) | 9.6% (9.2 to 10.1) | 2.0% (1.9 to 2.2) | 91% |
-| 1% | course average, active only | 2,239 | 11.8% (10.3 to 13.4) | +7.9 (+5.9 to +10.0) | 12.3% (10.7 to 14.0) | 2.9% (2.2 to 3.5) | 86% |
-| 1% | risk, active only (planner) | 2,239 | 19.7% (18.1 to 21.8) |  | 23.1% (21.4 to 25.2) | 12.2% (10.9 to 13.6) | 67% |
-| 1% | boosted trees, active only | 2,239 | 19.3% (17.6 to 21.3) | +0.3 (-1.1 to +1.9) | 23.0% (21.3 to 24.9) | 11.8% (10.5 to 13.2) | 67% |
-| 2% | longest silent first | 4,490 | 8.1% (6.8 to 9.2) | +21.3 (+19.1 to +24.0) | 0.0% (0.0 to 0.0) | 5.7% (4.9 to 6.6) | 86% |
-| 2% | risk, all enrolled | 4,490 | 27.7% (25.7 to 29.8) | +1.7 (+0.1 to +3.4) | 13.5% (12.0 to 15.0) | 12.0% (11.0 to 13.0) | 69% |
-| 2% | random, active only | 4,490 | 17.4% (16.6 to 18.2) | +12.0 (+10.1 to +14.3) | 18.4% (17.6 to 19.2) | 2.0% (1.9 to 2.2) | 91% |
-| 2% | course average, active only | 4,490 | 19.2% (17.5 to 21.1) | +10.2 (+8.2 to +12.3) | 20.3% (18.4 to 22.2) | 3.3% (2.8 to 3.8) | 86% |
-| 2% | risk, active only (planner) | 4,490 | 29.4% (27.5 to 31.6) |  | 34.6% (32.7 to 36.7) | 9.2% (8.4 to 10.1) | 73% |
-| 2% | boosted trees, active only | 4,490 | 30.4% (28.6 to 32.4) | -1.0 (-2.7 to +0.6) | 35.1% (33.4 to 37.5) | 9.5% (8.6 to 10.4) | 72% |
-| 5% | longest silent first | 11,245 | 33.2% (31.0 to 35.4) | +15.5 (+12.5 to +18.5) | 0.0% (0.0 to 0.0) | 6.1% (5.6 to 6.5) | 84% |
-| 5% | risk, all enrolled | 11,245 | 48.0% (45.7 to 50.2) | +0.8 (-0.8 to +2.4) | 31.7% (29.8 to 33.9) | 8.4% (7.9 to 8.9) | 76% |
-| 5% | random, active only | 11,245 | 37.2% (35.8 to 38.7) | +11.5 (+9.4 to +13.7) | 39.4% (37.9 to 40.9) | 2.0% (1.8 to 2.1) | 91% |
-| 5% | course average, active only | 11,245 | 32.5% (30.5 to 34.7) | +16.2 (+14.2 to +18.1) | 34.5% (32.4 to 36.9) | 3.5% (3.2 to 3.8) | 86% |
-| 5% | risk, active only (planner) | 11,245 | 48.7% (46.6 to 51.0) |  | 54.7% (52.6 to 56.9) | 5.9% (5.5 to 6.4) | 81% |
-| 5% | boosted trees, active only | 11,245 | 51.1% (49.0 to 53.3) | -2.4 (-4.0 to -0.8) | 57.0% (55.0 to 59.2) | 6.1% (5.6 to 6.5) | 80% |
-| 10% | longest silent first | 22,504 | 59.5% (57.2 to 61.7) | +7.6 (+4.9 to +10.4) | 3.2% (2.4 to 4.0) | 4.9% (4.6 to 5.2) | 85% |
-| 10% | risk, all enrolled | 22,504 | 66.1% (63.9 to 68.2) | +1.0 (-0.5 to +2.6) | 53.3% (51.2 to 55.8) | 5.8% (5.5 to 6.1) | 82% |
-| 10% | random, active only | 22,504 | 57.4% (55.6 to 59.1) | +9.8 (+7.8 to +11.6) | 60.7% (59.1 to 62.4) | 2.0% (1.9 to 2.2) | 91% |
-| 10% | course average, active only | 22,504 | 53.5% (51.4 to 55.8) | +13.6 (+11.5 to +15.7) | 56.1% (54.0 to 58.3) | 3.1% (2.8 to 3.3) | 87% |
-| 10% | risk, active only (planner) | 22,504 | 67.1% (65.0 to 69.4) |  | 72.2% (70.2 to 74.3) | 4.1% (3.8 to 4.4) | 85% |
-| 10% | boosted trees, active only | 22,504 | 69.2% (67.0 to 71.2) | -2.1 (-3.3 to -0.9) | 74.5% (72.5 to 76.4) | 4.0% (3.8 to 4.3) | 85% |
+| 1% | longest silent first | 2,239 | 9.2% (7.9 to 10.4) | +14.7 (+12.6 to +17.2) | 0.0% (0.0 to 0.0) | 8.0% (6.9 to 9.2) | 81% |
+| 1% | risk, all enrolled | 2,239 | 23.6% (21.5 to 25.7) | +0.3 (-1.2 to +1.9) | 7.0% (5.7 to 8.1) | 12.9% (11.7 to 14.4) | 70% |
+| 1% | random, active only | 2,239 | 9.6% (9.1 to 10.1) | +14.3 (+12.7 to +16.3) | 10.3% (9.7 to 10.8) | 2.1% (1.9 to 2.3) | 91% |
+| 1% | course average, active only | 2,239 | 15.3% (13.5 to 16.9) | +8.6 (+6.8 to +10.9) | 16.0% (14.3 to 17.7) | 2.8% (2.1 to 3.4) | 86% |
+| 1% | risk, active only (planner) | 2,239 | 23.9% (22.2 to 26.1) |  | 28.3% (26.5 to 30.6) | 9.2% (8.1 to 10.4) | 73% |
+| 1% | boosted trees, active only | 2,239 | 24.4% (22.7 to 26.4) | -0.5 (-1.9 to +0.8) | 29.1% (27.2 to 31.3) | 9.5% (8.2 to 10.7) | 73% |
+| 2% | longest silent first | 4,490 | 24.8% (23.0 to 26.7) | +11.5 (+9.0 to +14.1) | 0.0% (0.0 to 0.0) | 7.3% (6.5 to 8.0) | 82% |
+| 2% | risk, all enrolled | 4,490 | 39.1% (36.8 to 41.2) | -2.8 (-4.4 to -1.2) | 15.8% (14.3 to 17.5) | 8.5% (7.7 to 9.2) | 77% |
+| 2% | random, active only | 4,490 | 19.6% (18.6 to 20.6) | +16.7 (+14.8 to +18.8) | 20.9% (19.9 to 21.9) | 2.0% (1.9 to 2.2) | 91% |
+| 2% | course average, active only | 4,490 | 29.3% (27.1 to 31.3) | +7.1 (+5.2 to +9.1) | 31.5% (29.4 to 33.6) | 3.0% (2.5 to 3.5) | 86% |
+| 2% | risk, active only (planner) | 4,490 | 36.3% (34.3 to 38.7) |  | 42.5% (40.4 to 44.6) | 6.5% (5.8 to 7.1) | 80% |
+| 2% | boosted trees, active only | 4,490 | 38.9% (36.7 to 41.2) | -2.6 (-4.1 to -0.9) | 45.1% (43.0 to 47.3) | 6.6% (5.9 to 7.3) | 79% |
+| 5% | longest silent first | 11,245 | 56.7% (54.2 to 58.8) | +4.1 (+1.8 to +6.5) | 5.8% (4.6 to 6.9) | 4.3% (3.9 to 4.7) | 87% |
+| 5% | risk, all enrolled | 11,245 | 63.1% (60.9 to 65.2) | -2.3 (-3.6 to -1.0) | 34.7% (32.7 to 36.9) | 4.7% (4.3 to 5.1) | 85% |
+| 5% | random, active only | 11,245 | 46.8% (44.8 to 48.6) | +14.0 (+12.5 to +15.8) | 50.2% (48.3 to 52.0) | 2.2% (2.0 to 2.3) | 90% |
+| 5% | course average, active only | 11,245 | 54.2% (52.0 to 56.6) | +6.6 (+4.9 to +8.3) | 58.1% (56.0 to 60.2) | 2.9% (2.6 to 3.3) | 89% |
+| 5% | risk, active only (planner) | 11,245 | 60.8% (58.5 to 62.8) |  | 67.0% (64.9 to 69.0) | 4.0% (3.7 to 4.3) | 86% |
+| 5% | boosted trees, active only | 11,245 | 61.5% (59.2 to 63.8) | -0.8 (-2.0 to +0.5) | 67.7% (65.7 to 69.9) | 3.9% (3.6 to 4.3) | 86% |
+| 10% | longest silent first | 22,504 | 72.1% (69.8 to 74.1) | +2.3 (+0.2 to +4.5) | 26.7% (24.6 to 28.7) | 4.2% (3.9 to 4.5) | 86% |
+| 10% | risk, all enrolled | 22,504 | 76.5% (74.4 to 78.3) | -2.1 (-3.3 to -1.0) | 58.6% (56.3 to 61.0) | 4.8% (4.6 to 5.1) | 85% |
+| 10% | random, active only | 22,504 | 63.8% (61.8 to 65.6) | +10.6 (+9.2 to +12.0) | 68.0% (66.1 to 69.8) | 2.1% (2.0 to 2.2) | 91% |
+| 10% | course average, active only | 22,504 | 70.5% (68.4 to 72.6) | +3.9 (+2.5 to +5.1) | 74.7% (72.8 to 76.6) | 3.0% (2.8 to 3.2) | 88% |
+| 10% | risk, active only (planner) | 22,504 | 74.4% (72.3 to 76.3) |  | 79.4% (77.6 to 81.1) | 3.6% (3.4 to 3.9) | 87% |
+| 10% | boosted trees, active only | 22,504 | 74.3% (72.3 to 76.3) | +0.1 (-0.9 to +1.0) | 79.5% (77.7 to 81.3) | 3.6% (3.4 to 3.9) | 87% |
+
+#### Rules for repeat contacts
+
+Capacity 2%. Every column in a row follows the same rule for repeats.
+
+| Rule | Planner: reached before silence | Random: same rule | Risk, all enrolled: same rule | Planner minus random (points) | Planner minus risk, all enrolled (points) | Different students, of all contacts | Contacts who left in 28 days | Median days from last contact to leaving |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| new students first **(used)** | 36.3% (34.3 to 38.7) | 19.6% (18.6 to 20.6) | 39.1% (36.8 to 41.2) | +16.7 (+14.8 to +18.8) | -2.8 (-4.4 to -1.2) | 4,490 of 4,490 | 6.5% (5.8 to 7.1) | 67 |
+| repeat after 8 weeks | 32.5% (30.7 to 34.7) | 18.2% (17.3 to 19.1) | 32.2% (30.2 to 34.5) | +14.3 (+12.5 to +16.7) | +0.3 (-1.4 to +1.9) | 3,031 of 4,490 | 8.0% (7.2 to 8.8) | 46 |
+| repeat after 4 weeks | 29.4% (27.5 to 31.6) | 17.4% (16.6 to 18.2) | 27.7% (25.7 to 29.8) | +12.0 (+10.1 to +14.3) | +1.7 (+0.1 to +3.4) | 2,496 of 4,490 | 9.2% (8.4 to 10.1) | 38 |
+
+A student contacted once, early, may need a second contact later. This data cannot show what a
+second contact is worth. The measure only counts who was reached at all.
 
 For leavers the planner reached before silence, the first such contact came a median of
-69 days before leaving (middle half: 35 to
+67 days before leaving (middle half: 34 to
 108). This is not a sign of skill: random contacts also land early.
 
 ### Common evaluation mistakes
@@ -116,10 +129,10 @@ Capacity 2%.
 
 | Case | Contacts | Average precision | Reached before silence |
 | --- | --- | --- | --- |
-| normal | 4,490 | 0.097 (0.092 to 0.112) | 29.4% (27.5 to 31.6) |
+| normal | 4,490 | 0.097 (0.092 to 0.112) | 36.3% (34.3 to 38.7) |
 | activity 7 days late, not adjusted | 0 | 0.083 (0.079 to 0.096) | nobody contacted |
-| activity 7 days late, adjusted | 4,490 | 0.090 (0.086 to 0.103) | 29.4% (27.4 to 31.7) |
-| course never seen before | 4,490 | 0.087 (0.082 to 0.099) | 27.6% (25.7 to 29.7) |
+| activity 7 days late, adjusted | 4,490 | 0.090 (0.086 to 0.103) | 37.0% (34.8 to 39.5) |
+| course never seen before | 4,490 | 0.087 (0.082 to 0.099) | 34.8% (32.8 to 37.0) |
 
 ### Silence
 
@@ -134,19 +147,19 @@ Groups with fewer than 50 leavers are shown but left out of the gaps.
 
 | Attribute | Group | Leavers | Recall, top 10% | Observed / predicted leavers | Reached before silence |
 | --- | --- | --- | --- | --- | --- |
-| gender | F | 720 | 29.2% (26.2 to 32.1) | 1.04 (0.96 to 1.12) | 27.2% (23.9 to 30.5) |
-| gender | M | 1121 | 40.5% (37.7 to 43.1) | 1.00 (0.93 to 1.06) | 30.9% (28.4 to 33.7) |
-| age band | 0-35 | 1274 | 37.4% (34.7 to 39.6) | 0.96 (0.91 to 1.03) | 30.0% (27.6 to 32.7) |
-| age band | 35-55 | 548 | 33.6% (30.0 to 36.9) | 1.14 (1.05 to 1.24) | 28.6% (25.0 to 32.7) |
-| age band | 55<= | 19 | 20.0% (5.5 to 37.8) | 1.22 (0.71 to 1.83) | 15.8% (0.0 to 31.6) |
-| disability | N | 1605 | 35.9% (33.7 to 37.9) | 0.98 (0.93 to 1.02) | 29.2% (27.0 to 31.7) |
-| disability | Y | 236 | 37.2% (31.3 to 42.3) | 1.37 (1.20 to 1.57) | 31.4% (25.4 to 37.6) |
-| imd band | 0-20% | 381 | 37.3% (32.4 to 41.5) | 1.10 (0.98 to 1.21) | 28.3% (23.3 to 33.3) |
-| imd band | 20-40% | 431 | 36.4% (31.7 to 40.5) | 1.09 (0.98 to 1.20) | 29.0% (25.0 to 33.5) |
-| imd band | 40-60% | 366 | 36.7% (32.1 to 41.1) | 0.99 (0.89 to 1.10) | 32.5% (27.8 to 37.6) |
-| imd band | 60-80% | 324 | 36.8% (31.9 to 41.2) | 0.95 (0.85 to 1.06) | 29.3% (24.8 to 34.5) |
-| imd band | 80-100% | 278 | 34.1% (29.2 to 39.0) | 0.94 (0.82 to 1.06) | 26.3% (21.2 to 31.4) |
-| imd band | not recorded | 61 | 27.7% (18.8 to 37.3) | 0.88 (0.66 to 1.12) | 36.1% (24.1 to 46.7) |
+| gender | F | 720 | 29.2% (26.2 to 32.1) | 1.04 (0.96 to 1.12) | 34.0% (30.4 to 37.6) |
+| gender | M | 1121 | 40.5% (37.7 to 43.1) | 1.00 (0.93 to 1.06) | 37.8% (35.0 to 40.9) |
+| age band | 0-35 | 1274 | 37.4% (34.7 to 39.6) | 0.96 (0.91 to 1.03) | 37.0% (34.5 to 39.9) |
+| age band | 35-55 | 548 | 33.6% (30.0 to 36.9) | 1.14 (1.05 to 1.24) | 35.2% (31.3 to 39.6) |
+| age band | 55<= | 19 | 20.0% (5.5 to 37.8) | 1.22 (0.71 to 1.83) | 21.1% (5.0 to 39.0) |
+| disability | N | 1605 | 35.9% (33.7 to 37.9) | 0.98 (0.93 to 1.02) | 36.4% (34.0 to 38.8) |
+| disability | Y | 236 | 37.2% (31.3 to 42.3) | 1.37 (1.20 to 1.57) | 36.0% (30.5 to 42.8) |
+| imd band | 0-20% | 381 | 37.3% (32.4 to 41.5) | 1.10 (0.98 to 1.21) | 35.7% (30.4 to 40.7) |
+| imd band | 20-40% | 431 | 36.4% (31.7 to 40.5) | 1.09 (0.98 to 1.20) | 34.1% (29.5 to 38.7) |
+| imd band | 40-60% | 366 | 36.7% (32.1 to 41.1) | 0.99 (0.89 to 1.10) | 40.7% (35.7 to 45.8) |
+| imd band | 60-80% | 324 | 36.8% (31.9 to 41.2) | 0.95 (0.85 to 1.06) | 37.3% (32.6 to 42.6) |
+| imd band | 80-100% | 278 | 34.1% (29.2 to 39.0) | 0.94 (0.82 to 1.06) | 32.4% (27.2 to 38.0) |
+| imd band | not recorded | 61 | 27.7% (18.8 to 37.3) | 0.88 (0.66 to 1.12) | 42.6% (30.5 to 54.0) |
 
 | Attribute | Lowest and highest | Recall gap (points) |
 | --- | --- | --- |
@@ -164,7 +177,8 @@ Groups with fewer than 50 leavers are shown but left out of the gaps.
   improvement on 2014J. They are used in the explanations and the re-engage list.
 - **Moving the 7-day contact limit during breaks** did not reach more leavers on either
   development run.
-- **The planner's gain over plain risk ranking shrank.** At 2% capacity it was +10.1 (+8.0 to +12.3) points on 2013J, +9.5 (+7.5 to +11.3) on 2014B, and +1.7 (+0.1 to +3.4) on 2014J.
+- **Contacting only active students did not hold up on 2014J.** The planner's gain over
+  ranking every enrolled student, at 2% capacity, was +5.5 (+3.3 to +7.5) points on 2013J, +6.0 (+4.2 to +7.6) on 2014B, and -2.8 (-4.4 to -1.2) on 2014J.
 
 ## Speed
 
@@ -189,7 +203,7 @@ All current features for all 27 decision weeks take 1.1 s (median of 5).
 Trained on 2013B (101,958 student-weeks).
 Tested on 2013J: 7,760 students, 7,764 enrolments,
 193,061 student-weeks, 1,297 leavers.
-Run on 2026-12-25 at commit `a7f2a23`, Python 3.13.13, Windows AMD64, Intel64 Family 6 Model 183 Stepping 1, GenuineIntel.
+Run on 2026-12-25 at commit `041faad`, Python 3.13.13, Windows AMD64, Intel64 Family 6 Model 183 Stepping 1, GenuineIntel.
 
 ### Ranking students each week
 
@@ -232,34 +246,47 @@ Target: leaves within 28 days. The top 10% of enrolled students are flagged each
 
 | Capacity | Who is contacted | Contacts | Reached before silence | Planner minus this (points) | Reached while active | Contacts who left in 28 days | Contacts who never left |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1% | longest silent first | 1,917 | 1.7% (1.0 to 2.4) | +19.8 (+17.6 to +22.1) | 0.0% (0.0 to 0.0) | 3.1% (2.3 to 3.9) | 91% |
-| 1% | risk, all enrolled | 1,917 | 15.0% (13.1 to 16.7) | +6.6 (+4.9 to +8.5) | 5.5% (4.2 to 6.7) | 13.6% (11.9 to 15.0) | 67% |
-| 1% | random, active only | 1,917 | 10.1% (9.5 to 10.7) | +11.4 (+9.2 to +13.5) | 10.8% (10.1 to 11.4) | 1.5% (1.4 to 1.7) | 92% |
-| 1% | course average, active only | 1,917 | 12.2% (10.2 to 13.9) | +9.3 (+6.9 to +12.0) | 12.9% (10.8 to 14.6) | 2.0% (1.4 to 2.6) | 88% |
-| 1% | risk, active only (planner) | 1,917 | 21.5% (19.4 to 23.5) |  | 27.4% (25.0 to 29.7) | 10.1% (8.8 to 11.4) | 69% |
-| 1% | boosted trees, active only | 1,917 | 19.0% (16.8 to 21.1) | +2.5 (+0.9 to +4.5) | 23.4% (21.0 to 25.5) | 8.1% (6.9 to 9.1) | 72% |
-| 2% | longest silent first | 3,848 | 5.5% (4.3 to 6.8) | +27.6 (+24.9 to +30.5) | 0.0% (0.0 to 0.0) | 3.8% (3.2 to 4.5) | 89% |
-| 2% | risk, all enrolled | 3,848 | 23.0% (20.7 to 25.0) | +10.1 (+8.0 to +12.3) | 11.7% (9.7 to 13.3) | 10.3% (9.3 to 11.3) | 73% |
-| 2% | random, active only | 3,848 | 18.8% (17.8 to 19.8) | +14.3 (+11.9 to +16.5) | 20.0% (19.0 to 21.0) | 1.5% (1.4 to 1.7) | 92% |
-| 2% | course average, active only | 3,848 | 19.0% (16.6 to 20.9) | +14.1 (+11.6 to +16.8) | 20.0% (17.6 to 22.0) | 2.2% (1.7 to 2.7) | 87% |
-| 2% | risk, active only (planner) | 3,848 | 33.1% (30.5 to 35.5) |  | 40.6% (38.0 to 43.1) | 7.3% (6.5 to 8.1) | 74% |
-| 2% | boosted trees, active only | 3,848 | 31.5% (29.0 to 33.9) | +1.6 (-0.5 to +3.6) | 38.2% (35.6 to 40.6) | 6.9% (6.1 to 7.6) | 76% |
-| 5% | longest silent first | 9,641 | 24.1% (21.8 to 26.2) | +27.5 (+24.5 to +30.9) | 0.0% (0.0 to 0.0) | 4.6% (4.2 to 5.0) | 87% |
-| 5% | risk, all enrolled | 9,641 | 42.6% (39.9 to 45.2) | +9.0 (+6.7 to +11.6) | 29.4% (26.9 to 31.9) | 7.0% (6.5 to 7.5) | 79% |
-| 5% | random, active only | 9,641 | 39.5% (37.8 to 41.1) | +12.1 (+9.7 to +14.5) | 41.9% (40.3 to 43.5) | 1.6% (1.4 to 1.7) | 92% |
-| 5% | course average, active only | 9,641 | 31.0% (28.5 to 33.3) | +20.6 (+18.1 to +23.5) | 33.3% (30.7 to 35.6) | 2.3% (2.0 to 2.6) | 87% |
-| 5% | risk, active only (planner) | 9,641 | 51.6% (48.9 to 54.3) |  | 59.1% (56.6 to 61.8) | 4.3% (4.0 to 4.7) | 82% |
-| 5% | boosted trees, active only | 9,641 | 51.4% (48.8 to 53.9) | +0.2 (-1.9 to +2.0) | 58.1% (55.3 to 60.6) | 4.2% (3.8 to 4.5) | 83% |
-| 10% | longest silent first | 19,297 | 52.7% (50.2 to 55.5) | +14.1 (+11.1 to +17.2) | 2.5% (1.7 to 3.4) | 3.9% (3.6 to 4.2) | 87% |
-| 10% | risk, all enrolled | 19,297 | 64.4% (61.8 to 67.0) | +2.5 (+0.2 to +4.8) | 43.7% (41.2 to 46.4) | 4.6% (4.3 to 4.9) | 84% |
-| 10% | random, active only | 19,297 | 60.1% (58.0 to 62.1) | +6.7 (+4.8 to +8.8) | 63.7% (61.8 to 65.6) | 1.6% (1.5 to 1.7) | 92% |
-| 10% | course average, active only | 19,297 | 57.3% (54.7 to 59.9) | +9.6 (+6.9 to +11.9) | 60.8% (58.5 to 63.3) | 1.8% (1.6 to 2.0) | 90% |
-| 10% | risk, active only (planner) | 19,297 | 66.8% (64.4 to 69.2) |  | 73.8% (71.6 to 76.2) | 2.8% (2.6 to 3.0) | 88% |
-| 10% | boosted trees, active only | 19,297 | 66.7% (64.1 to 69.4) | +0.2 (-1.7 to +1.9) | 72.5% (70.1 to 74.9) | 2.8% (2.5 to 3.0) | 88% |
+| 1% | longest silent first | 1,917 | 5.9% (4.6 to 7.2) | +19.8 (+17.3 to +22.3) | 0.0% (0.0 to 0.0) | 5.4% (4.4 to 6.4) | 85% |
+| 1% | risk, all enrolled | 1,917 | 21.4% (19.2 to 23.5) | +4.3 (+2.7 to +6.1) | 6.5% (5.0 to 7.9) | 9.6% (8.4 to 10.9) | 73% |
+| 1% | random, active only | 1,917 | 10.8% (10.1 to 11.4) | +15.0 (+12.6 to +17.0) | 11.5% (10.8 to 12.2) | 1.5% (1.4 to 1.7) | 92% |
+| 1% | course average, active only | 1,917 | 16.0% (13.8 to 17.9) | +9.7 (+7.3 to +12.4) | 17.5% (15.2 to 19.7) | 2.2% (1.5 to 2.9) | 88% |
+| 1% | risk, active only (planner) | 1,917 | 25.8% (23.5 to 28.0) |  | 33.2% (30.7 to 35.3) | 7.2% (6.1 to 8.3) | 75% |
+| 1% | boosted trees, active only | 1,917 | 24.7% (22.5 to 27.0) | +1.0 (-0.7 to +2.9) | 30.3% (27.9 to 32.5) | 6.4% (5.3 to 7.3) | 78% |
+| 2% | longest silent first | 3,848 | 20.6% (18.6 to 22.7) | +19.4 (+16.5 to +22.4) | 0.0% (0.0 to 0.0) | 5.4% (4.6 to 6.0) | 85% |
+| 2% | risk, all enrolled | 3,848 | 34.5% (31.7 to 36.8) | +5.5 (+3.3 to +7.5) | 13.7% (12.0 to 15.5) | 6.7% (5.9 to 7.3) | 80% |
+| 2% | random, active only | 3,848 | 21.3% (20.2 to 22.5) | +18.6 (+16.1 to +20.8) | 22.8% (21.6 to 23.9) | 1.6% (1.4 to 1.7) | 92% |
+| 2% | course average, active only | 3,848 | 26.8% (24.2 to 29.1) | +13.1 (+10.6 to +16.1) | 28.9% (26.2 to 31.2) | 1.5% (1.1 to 1.9) | 90% |
+| 2% | risk, active only (planner) | 3,848 | 39.9% (37.4 to 42.5) |  | 47.7% (45.2 to 50.2) | 4.6% (3.9 to 5.2) | 82% |
+| 2% | boosted trees, active only | 3,848 | 39.6% (37.0 to 42.0) | +0.3 (-1.5 to +2.4) | 48.0% (45.4 to 50.5) | 4.6% (4.0 to 5.2) | 83% |
+| 5% | longest silent first | 9,641 | 53.4% (50.7 to 56.0) | +8.2 (+5.6 to +11.1) | 8.2% (6.8 to 9.8) | 3.4% (3.0 to 3.7) | 89% |
+| 5% | risk, all enrolled | 9,641 | 60.8% (58.3 to 63.3) | +0.8 (-1.3 to +2.8) | 34.8% (32.1 to 37.4) | 4.5% (4.1 to 4.9) | 86% |
+| 5% | random, active only | 9,641 | 49.6% (47.4 to 51.6) | +12.0 (+10.2 to +14.1) | 53.4% (51.3 to 55.5) | 1.7% (1.5 to 1.8) | 92% |
+| 5% | course average, active only | 9,641 | 54.3% (51.7 to 57.0) | +7.3 (+4.8 to +9.8) | 58.9% (56.3 to 61.5) | 2.1% (1.7 to 2.4) | 90% |
+| 5% | risk, active only (planner) | 9,641 | 61.6% (58.9 to 64.1) |  | 68.2% (65.7 to 70.6) | 3.0% (2.7 to 3.3) | 88% |
+| 5% | boosted trees, active only | 9,641 | 61.1% (58.5 to 63.6) | +0.5 (-1.4 to +2.2) | 67.5% (64.9 to 70.0) | 3.0% (2.7 to 3.3) | 88% |
+| 10% | longest silent first | 19,297 | 71.2% (68.6 to 73.7) | +1.3 (-0.7 to +3.3) | 31.5% (29.2 to 34.1) | 3.6% (3.3 to 3.9) | 88% |
+| 10% | risk, all enrolled | 19,297 | 74.6% (72.1 to 77.1) | -2.1 (-3.7 to -0.4) | 53.8% (51.1 to 56.6) | 4.1% (3.8 to 4.4) | 86% |
+| 10% | random, active only | 19,297 | 66.1% (64.0 to 68.3) | +6.4 (+4.9 to +8.0) | 70.6% (68.7 to 72.6) | 1.6% (1.5 to 1.7) | 92% |
+| 10% | course average, active only | 19,297 | 67.7% (65.3 to 70.1) | +4.8 (+3.2 to +6.6) | 72.6% (70.2 to 75.0) | 1.8% (1.6 to 1.9) | 91% |
+| 10% | risk, active only (planner) | 19,297 | 72.5% (70.1 to 74.9) |  | 79.1% (76.9 to 81.3) | 2.6% (2.3 to 2.8) | 89% |
+| 10% | boosted trees, active only | 19,297 | 72.2% (69.8 to 74.8) | +0.2 (-1.0 to +1.5) | 78.1% (75.9 to 80.5) | 2.5% (2.3 to 2.7) | 89% |
+
+#### Rules for repeat contacts
+
+Capacity 2%. Every column in a row follows the same rule for repeats.
+
+| Rule | Planner: reached before silence | Random: same rule | Risk, all enrolled: same rule | Planner minus random (points) | Planner minus risk, all enrolled (points) | Different students, of all contacts | Contacts who left in 28 days | Median days from last contact to leaving |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| new students first **(used)** | 39.9% (37.4 to 42.5) | 21.3% (20.2 to 22.5) | 34.5% (31.7 to 36.8) | +18.6 (+16.1 to +20.8) | +5.5 (+3.3 to +7.5) | 3,848 of 3,848 | 4.6% (3.9 to 5.2) | 74 |
+| repeat after 8 weeks | 35.8% (33.2 to 38.3) | 19.8% (18.7 to 20.8) | 28.5% (26.1 to 30.6) | +16.0 (+13.6 to +18.3) | +7.2 (+5.1 to +9.3) | 2,750 of 3,848 | 6.4% (5.6 to 7.1) | 52 |
+| repeat after 4 weeks | 33.1% (30.5 to 35.5) | 18.8% (17.8 to 19.8) | 23.0% (20.7 to 25.0) | +14.3 (+11.9 to +16.5) | +10.1 (+8.0 to +12.3) | 2,308 of 3,848 | 7.3% (6.5 to 8.1) | 40 |
+
+A student contacted once, early, may need a second contact later. This data cannot show what a
+second contact is worth. The measure only counts who was reached at all.
 
 For leavers the planner reached before silence, the first such contact came a median of
-76 days before leaving (middle half: 41 to
-118). This is not a sign of skill: random contacts also land early.
+74 days before leaving (middle half: 40 to
+116). This is not a sign of skill: random contacts also land early.
 
 ### Common evaluation mistakes
 
@@ -289,10 +316,10 @@ Capacity 2%.
 
 | Case | Contacts | Average precision | Reached before silence |
 | --- | --- | --- | --- |
-| normal | 3,848 | 0.089 (0.081 to 0.102) | 33.1% (30.5 to 35.5) |
+| normal | 3,848 | 0.089 (0.081 to 0.102) | 39.9% (37.4 to 42.5) |
 | activity 7 days late, not adjusted | 0 | 0.085 (0.077 to 0.099) | nobody contacted |
-| activity 7 days late, adjusted | 3,848 | 0.082 (0.075 to 0.094) | 31.9% (29.5 to 34.4) |
-| course never seen before | 3,848 | 0.074 (0.068 to 0.085) | 31.2% (28.9 to 33.5) |
+| activity 7 days late, adjusted | 3,848 | 0.082 (0.075 to 0.094) | 39.3% (36.8 to 41.8) |
+| course never seen before | 3,848 | 0.074 (0.068 to 0.085) | 37.2% (34.7 to 39.9) |
 
 ### Silence
 
@@ -307,18 +334,18 @@ Groups with fewer than 50 leavers are shown but left out of the gaps.
 
 | Attribute | Group | Leavers | Recall, top 10% | Observed / predicted leavers | Reached before silence |
 | --- | --- | --- | --- | --- | --- |
-| gender | F | 580 | 32.8% (29.2 to 36.2) | 0.75 (0.69 to 0.81) | 31.4% (27.7 to 34.8) |
-| gender | M | 717 | 40.2% (36.9 to 43.3) | 0.86 (0.80 to 0.93) | 34.4% (31.3 to 37.7) |
-| age band | 0-35 | 942 | 39.4% (36.4 to 42.5) | 0.81 (0.75 to 0.86) | 34.2% (31.3 to 37.2) |
-| age band | 35-55 | 348 | 30.3% (26.3 to 34.6) | 0.81 (0.73 to 0.90) | 29.3% (24.8 to 33.8) |
+| gender | F | 580 | 32.8% (29.2 to 36.2) | 0.75 (0.69 to 0.81) | 36.7% (32.7 to 40.5) |
+| gender | M | 717 | 40.2% (36.9 to 43.3) | 0.86 (0.80 to 0.93) | 42.5% (39.0 to 46.2) |
+| age band | 0-35 | 942 | 39.4% (36.4 to 42.5) | 0.81 (0.75 to 0.86) | 41.3% (38.0 to 44.6) |
+| age band | 35-55 | 348 | 30.3% (26.3 to 34.6) | 0.81 (0.73 to 0.90) | 35.6% (31.3 to 40.7) |
 | age band | 55<= | 7 | 31.6% (nan to nan) | 0.60 (0.16 to 1.19) | 71.4% (33.3 to 100.0) |
-| disability | N | 1118 | 35.9% (33.4 to 38.6) | 0.78 (0.73 to 0.82) | 31.8% (29.2 to 34.2) |
-| disability | Y | 179 | 43.3% (36.4 to 50.4) | 1.07 (0.92 to 1.22) | 41.3% (34.4 to 48.8) |
-| imd band | 0-20% | 309 | 40.0% (35.0 to 45.3) | 0.82 (0.73 to 0.92) | 38.8% (33.5 to 44.0) |
-| imd band | 20-40% | 295 | 40.0% (35.2 to 45.1) | 0.83 (0.75 to 0.93) | 34.2% (28.3 to 39.1) |
-| imd band | 40-60% | 238 | 30.1% (24.9 to 35.6) | 0.76 (0.66 to 0.86) | 28.6% (23.4 to 34.3) |
-| imd band | 60-80% | 221 | 37.6% (31.8 to 43.2) | 0.79 (0.70 to 0.90) | 33.0% (27.1 to 38.9) |
-| imd band | 80-100% | 199 | 34.1% (28.1 to 40.8) | 0.83 (0.72 to 0.94) | 26.6% (20.1 to 32.4) |
+| disability | N | 1118 | 35.9% (33.4 to 38.6) | 0.78 (0.73 to 0.82) | 38.9% (36.2 to 41.5) |
+| disability | Y | 179 | 43.3% (36.4 to 50.4) | 1.07 (0.92 to 1.22) | 46.4% (39.0 to 53.6) |
+| imd band | 0-20% | 309 | 40.0% (35.0 to 45.3) | 0.82 (0.73 to 0.92) | 46.3% (41.2 to 51.5) |
+| imd band | 20-40% | 295 | 40.0% (35.2 to 45.1) | 0.83 (0.75 to 0.93) | 39.3% (32.8 to 44.6) |
+| imd band | 40-60% | 238 | 30.1% (24.9 to 35.6) | 0.76 (0.66 to 0.86) | 36.1% (30.9 to 41.9) |
+| imd band | 60-80% | 221 | 37.6% (31.8 to 43.2) | 0.79 (0.70 to 0.90) | 41.2% (35.3 to 47.2) |
+| imd band | 80-100% | 199 | 34.1% (28.1 to 40.8) | 0.83 (0.72 to 0.94) | 34.2% (27.7 to 40.3) |
 | imd band | not recorded | 35 | 40.5% (25.3 to 56.8) | 0.79 (0.52 to 1.07) | 40.0% (23.4 to 56.8) |
 
 | Attribute | Lowest and highest | Recall gap (points) |
@@ -333,7 +360,7 @@ Groups with fewer than 50 leavers are shown but left out of the gaps.
 Trained on 2013B, 2013J (191,953 student-weeks).
 Tested on 2014B: 6,343 students, 6,666 enrolments,
 159,866 student-weeks, 1,475 leavers.
-Run on 2026-12-25 at commit `a7f2a23`, Python 3.13.13, Windows AMD64, Intel64 Family 6 Model 183 Stepping 1, GenuineIntel.
+Run on 2026-12-25 at commit `041faad`, Python 3.13.13, Windows AMD64, Intel64 Family 6 Model 183 Stepping 1, GenuineIntel.
 
 ### Ranking students each week
 
@@ -376,34 +403,47 @@ Target: leaves within 28 days. The top 10% of enrolled students are flagged each
 
 | Capacity | Who is contacted | Contacts | Reached before silence | Planner minus this (points) | Reached while active | Contacts who left in 28 days | Contacts who never left |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1% | longest silent first | 1,586 | 2.4% (1.8 to 3.2) | +15.4 (+13.4 to +17.8) | 0.0% (0.0 to 0.0) | 2.8% (2.0 to 3.8) | 89% |
-| 1% | risk, all enrolled | 1,586 | 12.2% (10.6 to 14.0) | +5.6 (+4.0 to +7.2) | 5.8% (4.6 to 7.0) | 11.9% (10.4 to 13.5) | 63% |
-| 1% | random, active only | 1,586 | 9.3% (8.7 to 9.9) | +8.5 (+6.6 to +10.6) | 10.0% (9.4 to 10.5) | 2.2% (2.0 to 2.4) | 90% |
-| 1% | course average, active only | 1,586 | 11.9% (10.2 to 13.6) | +6.0 (+3.7 to +8.6) | 12.3% (10.7 to 14.1) | 2.5% (1.8 to 3.2) | 84% |
-| 1% | risk, active only (planner) | 1,586 | 17.8% (15.8 to 20.0) |  | 22.1% (20.1 to 24.3) | 11.5% (9.9 to 13.0) | 63% |
-| 1% | boosted trees, active only | 1,586 | 17.3% (15.4 to 19.4) | +0.5 (-1.2 to +2.4) | 19.9% (18.1 to 22.1) | 11.0% (9.5 to 12.6) | 64% |
-| 2% | longest silent first | 3,186 | 4.9% (3.9 to 6.1) | +24.3 (+21.9 to +27.0) | 0.0% (0.0 to 0.0) | 3.3% (2.7 to 4.0) | 89% |
-| 2% | risk, all enrolled | 3,186 | 19.7% (17.8 to 22.0) | +9.5 (+7.5 to +11.3) | 10.9% (9.3 to 12.4) | 10.8% (9.8 to 11.8) | 68% |
-| 2% | random, active only | 3,186 | 17.8% (16.8 to 18.7) | +11.5 (+9.4 to +13.7) | 19.0% (18.0 to 19.9) | 2.3% (2.1 to 2.4) | 90% |
-| 2% | course average, active only | 3,186 | 17.7% (15.7 to 19.7) | +11.5 (+8.8 to +14.5) | 18.8% (16.8 to 20.9) | 2.8% (2.3 to 3.3) | 84% |
-| 2% | risk, active only (planner) | 3,186 | 29.2% (27.0 to 31.6) |  | 34.0% (32.0 to 36.6) | 9.4% (8.4 to 10.4) | 69% |
-| 2% | boosted trees, active only | 3,186 | 28.3% (26.1 to 30.9) | +0.9 (-0.8 to +2.6) | 33.4% (31.2 to 36.1) | 9.1% (8.1 to 10.1) | 69% |
-| 5% | longest silent first | 7,981 | 18.7% (16.8 to 20.6) | +30.0 (+26.7 to +33.0) | 0.0% (0.0 to 0.0) | 4.9% (4.3 to 5.4) | 85% |
-| 5% | risk, all enrolled | 7,981 | 40.9% (38.6 to 43.4) | +7.7 (+5.8 to +9.6) | 29.6% (27.2 to 32.0) | 8.5% (7.9 to 9.1) | 74% |
-| 5% | random, active only | 7,981 | 37.3% (35.7 to 38.9) | +11.3 (+9.1 to +13.5) | 39.9% (38.3 to 41.4) | 2.3% (2.1 to 2.4) | 89% |
-| 5% | course average, active only | 7,981 | 32.3% (29.8 to 34.8) | +16.4 (+13.3 to +19.5) | 34.4% (31.9 to 36.9) | 2.8% (2.5 to 3.2) | 86% |
-| 5% | risk, active only (planner) | 7,981 | 48.7% (46.1 to 51.4) |  | 54.2% (51.5 to 56.8) | 6.2% (5.6 to 6.7) | 78% |
-| 5% | boosted trees, active only | 7,981 | 47.3% (44.9 to 50.1) | +1.4 (-0.2 to +2.8) | 53.9% (51.4 to 56.8) | 6.1% (5.6 to 6.6) | 78% |
-| 10% | longest silent first | 15,975 | 48.5% (45.9 to 50.9) | +16.2 (+13.2 to +18.9) | 2.4% (1.6 to 3.3) | 5.0% (4.6 to 5.4) | 84% |
-| 10% | risk, all enrolled | 15,975 | 61.4% (58.9 to 64.0) | +3.3 (+1.4 to +5.0) | 48.7% (46.1 to 51.2) | 6.2% (5.9 to 6.6) | 79% |
-| 10% | random, active only | 15,975 | 57.0% (55.1 to 58.7) | +7.7 (+5.9 to +9.7) | 60.8% (59.0 to 62.5) | 2.3% (2.1 to 2.4) | 89% |
-| 10% | course average, active only | 15,975 | 52.3% (50.0 to 54.8) | +12.3 (+9.9 to +14.7) | 56.1% (53.7 to 58.6) | 2.6% (2.4 to 2.9) | 87% |
-| 10% | risk, active only (planner) | 15,975 | 64.7% (62.3 to 67.1) |  | 70.8% (68.6 to 72.9) | 4.1% (3.8 to 4.4) | 83% |
-| 10% | boosted trees, active only | 15,975 | 64.2% (61.8 to 66.7) | +0.5 (-1.1 to +2.0) | 70.3% (67.9 to 72.5) | 4.1% (3.7 to 4.4) | 83% |
+| 1% | longest silent first | 1,586 | 5.0% (3.9 to 6.1) | +18.0 (+15.5 to +20.5) | 0.0% (0.0 to 0.0) | 4.5% (3.5 to 5.7) | 83% |
+| 1% | risk, all enrolled | 1,586 | 19.2% (17.2 to 21.5) | +3.8 (+2.2 to +5.3) | 6.6% (5.4 to 7.9) | 10.5% (8.9 to 12.0) | 70% |
+| 1% | random, active only | 1,586 | 9.9% (9.3 to 10.6) | +13.0 (+11.1 to +15.3) | 10.7% (10.1 to 11.3) | 2.3% (2.1 to 2.5) | 89% |
+| 1% | course average, active only | 1,586 | 14.7% (12.9 to 16.6) | +8.3 (+5.6 to +11.1) | 15.3% (13.5 to 17.3) | 1.9% (1.2 to 2.6) | 85% |
+| 1% | risk, active only (planner) | 1,586 | 23.0% (20.9 to 25.3) |  | 28.0% (26.0 to 30.6) | 9.3% (7.8 to 10.6) | 71% |
+| 1% | boosted trees, active only | 1,586 | 24.2% (22.1 to 26.7) | -1.2 (-2.8 to +0.4) | 28.9% (26.9 to 31.7) | 9.3% (7.9 to 10.6) | 70% |
+| 2% | longest silent first | 3,186 | 17.0% (15.1 to 19.1) | +20.6 (+18.1 to +23.4) | 0.0% (0.0 to 0.0) | 6.2% (5.3 to 7.1) | 82% |
+| 2% | risk, all enrolled | 3,186 | 31.7% (29.5 to 34.5) | +6.0 (+4.2 to +7.6) | 13.8% (12.1 to 15.6) | 8.0% (7.1 to 9.0) | 76% |
+| 2% | random, active only | 3,186 | 20.2% (19.1 to 21.4) | +17.4 (+15.5 to +19.7) | 21.8% (20.6 to 22.9) | 2.3% (2.1 to 2.5) | 89% |
+| 2% | course average, active only | 3,186 | 24.6% (22.5 to 27.0) | +13.0 (+10.3 to +16.1) | 26.8% (24.6 to 29.3) | 2.2% (1.7 to 2.8) | 87% |
+| 2% | risk, active only (planner) | 3,186 | 37.6% (35.4 to 40.4) |  | 43.1% (40.8 to 45.8) | 6.7% (5.9 to 7.7) | 78% |
+| 2% | boosted trees, active only | 3,186 | 36.9% (34.5 to 39.5) | +0.7 (-0.7 to +2.3) | 43.0% (40.7 to 45.7) | 6.7% (5.8 to 7.5) | 78% |
+| 5% | longest silent first | 7,981 | 48.7% (46.1 to 51.3) | +8.8 (+6.4 to +11.3) | 5.4% (4.3 to 6.5) | 4.5% (4.0 to 5.0) | 86% |
+| 5% | risk, all enrolled | 7,981 | 57.1% (54.6 to 59.6) | +0.4 (-1.2 to +2.0) | 35.8% (33.3 to 38.2) | 5.8% (5.3 to 6.3) | 82% |
+| 5% | random, active only | 7,981 | 45.6% (43.6 to 47.7) | +11.9 (+9.8 to +13.9) | 49.4% (47.4 to 51.5) | 2.4% (2.2 to 2.6) | 89% |
+| 5% | course average, active only | 7,981 | 50.9% (48.6 to 53.4) | +6.6 (+4.0 to +8.9) | 54.8% (52.3 to 57.3) | 2.5% (2.1 to 2.8) | 87% |
+| 5% | risk, active only (planner) | 7,981 | 57.5% (55.1 to 60.2) |  | 63.7% (61.2 to 66.2) | 4.6% (4.1 to 5.0) | 84% |
+| 5% | boosted trees, active only | 7,981 | 57.3% (54.8 to 60.1) | +0.2 (-1.3 to +1.6) | 64.3% (61.8 to 66.8) | 4.3% (3.9 to 4.8) | 84% |
+| 10% | longest silent first | 15,975 | 65.5% (62.9 to 67.8) | +5.2 (+2.9 to +7.2) | 27.0% (24.7 to 29.4) | 4.6% (4.2 to 4.9) | 85% |
+| 10% | risk, all enrolled | 15,975 | 71.5% (69.3 to 73.8) | -0.9 (-2.2 to +0.6) | 55.0% (52.6 to 57.3) | 5.3% (4.9 to 5.7) | 82% |
+| 10% | random, active only | 15,975 | 62.6% (60.8 to 64.6) | +8.0 (+6.6 to +9.5) | 67.1% (65.3 to 69.0) | 2.3% (2.1 to 2.5) | 89% |
+| 10% | course average, active only | 15,975 | 63.5% (61.1 to 66.1) | +7.2 (+5.2 to +8.9) | 68.3% (66.1 to 70.9) | 2.5% (2.3 to 2.8) | 88% |
+| 10% | risk, active only (planner) | 15,975 | 70.6% (68.3 to 73.1) |  | 76.6% (74.5 to 78.7) | 3.6% (3.3 to 3.9) | 85% |
+| 10% | boosted trees, active only | 15,975 | 69.9% (67.6 to 72.4) | +0.7 (-0.3 to +1.8) | 75.3% (73.2 to 77.5) | 3.6% (3.3 to 3.9) | 85% |
+
+#### Rules for repeat contacts
+
+Capacity 2%. Every column in a row follows the same rule for repeats.
+
+| Rule | Planner: reached before silence | Random: same rule | Risk, all enrolled: same rule | Planner minus random (points) | Planner minus risk, all enrolled (points) | Different students, of all contacts | Contacts who left in 28 days | Median days from last contact to leaving |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| new students first **(used)** | 37.6% (35.4 to 40.4) | 20.2% (19.1 to 21.4) | 31.7% (29.5 to 34.5) | +17.4 (+15.5 to +19.7) | +6.0 (+4.2 to +7.6) | 3,186 of 3,186 | 6.7% (5.9 to 7.7) | 67 |
+| repeat after 8 weeks | 33.4% (31.0 to 36.0) | 18.7% (17.6 to 19.7) | 26.0% (23.9 to 28.3) | +14.7 (+12.6 to +17.2) | +7.5 (+5.6 to +9.4) | 2,172 of 3,186 | 8.3% (7.4 to 9.3) | 48 |
+| repeat after 4 weeks | 29.2% (27.0 to 31.6) | 17.8% (16.8 to 18.7) | 19.7% (17.8 to 22.0) | +11.5 (+9.4 to +13.7) | +9.5 (+7.5 to +11.3) | 1,748 of 3,186 | 9.4% (8.4 to 10.4) | 41 |
+
+A student contacted once, early, may need a second contact later. This data cannot show what a
+second contact is worth. The measure only counts who was reached at all.
 
 For leavers the planner reached before silence, the first such contact came a median of
-66 days before leaving (middle half: 34 to
-118). This is not a sign of skill: random contacts also land early.
+67 days before leaving (middle half: 37 to
+116). This is not a sign of skill: random contacts also land early.
 
 ### Common evaluation mistakes
 
@@ -433,10 +473,10 @@ Capacity 2%.
 
 | Case | Contacts | Average precision | Reached before silence |
 | --- | --- | --- | --- |
-| normal | 3,186 | 0.087 (0.081 to 0.100) | 29.2% (27.0 to 31.6) |
+| normal | 3,186 | 0.087 (0.081 to 0.100) | 37.6% (35.4 to 40.4) |
 | activity 7 days late, not adjusted | 0 | 0.079 (0.074 to 0.090) | nobody contacted |
-| activity 7 days late, adjusted | 3,186 | 0.081 (0.077 to 0.094) | 26.9% (24.6 to 29.2) |
-| course never seen before | 3,186 | 0.080 (0.074 to 0.093) | 26.6% (24.2 to 29.1) |
+| activity 7 days late, adjusted | 3,186 | 0.081 (0.077 to 0.094) | 35.2% (32.8 to 37.6) |
+| course never seen before | 3,186 | 0.080 (0.074 to 0.093) | 34.3% (32.0 to 36.8) |
 
 ### Silence
 
@@ -451,19 +491,19 @@ Groups with fewer than 50 leavers are shown but left out of the gaps.
 
 | Attribute | Group | Leavers | Recall, top 10% | Observed / predicted leavers | Reached before silence |
 | --- | --- | --- | --- | --- | --- |
-| gender | F | 533 | 22.9% (19.8 to 26.1) | 1.00 (0.92 to 1.09) | 27.6% (23.8 to 30.9) |
-| gender | M | 942 | 33.3% (30.5 to 36.0) | 1.15 (1.07 to 1.22) | 30.1% (26.9 to 32.9) |
-| age band | 0-35 | 1074 | 31.0% (28.4 to 33.6) | 1.07 (1.00 to 1.13) | 31.0% (28.0 to 33.8) |
-| age band | 35-55 | 395 | 25.4% (21.3 to 29.4) | 1.16 (1.04 to 1.27) | 24.6% (20.6 to 28.5) |
+| gender | F | 533 | 22.9% (19.8 to 26.1) | 1.00 (0.92 to 1.09) | 35.8% (32.0 to 39.6) |
+| gender | M | 942 | 33.3% (30.5 to 36.0) | 1.15 (1.07 to 1.22) | 38.6% (35.4 to 41.8) |
+| age band | 0-35 | 1074 | 31.0% (28.4 to 33.6) | 1.07 (1.00 to 1.13) | 39.8% (36.7 to 42.8) |
+| age band | 35-55 | 395 | 25.4% (21.3 to 29.4) | 1.16 (1.04 to 1.27) | 32.2% (27.6 to 36.6) |
 | age band | 55<= | 6 | 40.0% (nan to nan) | 0.62 (0.14 to 1.42) | 16.7% (0.0 to 50.0) |
-| disability | N | 1284 | 28.7% (26.3 to 30.9) | 1.05 (0.99 to 1.11) | 28.4% (25.8 to 30.8) |
-| disability | Y | 191 | 34.8% (28.7 to 40.9) | 1.38 (1.19 to 1.59) | 34.6% (27.7 to 41.3) |
-| imd band | 0-20% | 313 | 30.6% (26.4 to 35.5) | 1.04 (0.92 to 1.14) | 32.9% (27.3 to 37.9) |
-| imd band | 20-40% | 350 | 28.7% (24.3 to 33.6) | 1.10 (0.97 to 1.22) | 26.9% (22.0 to 31.2) |
-| imd band | 40-60% | 286 | 27.9% (23.2 to 32.6) | 1.11 (0.96 to 1.25) | 30.4% (25.3 to 35.7) |
-| imd band | 60-80% | 265 | 29.0% (24.2 to 34.1) | 1.17 (1.03 to 1.32) | 29.1% (23.5 to 34.9) |
-| imd band | 80-100% | 216 | 30.6% (25.1 to 36.4) | 1.03 (0.90 to 1.18) | 26.9% (21.6 to 32.5) |
-| imd band | not recorded | 45 | 35.4% (22.0 to 50.0) | 1.06 (0.79 to 1.40) | 26.7% (14.6 to 38.9) |
+| disability | N | 1284 | 28.7% (26.3 to 30.9) | 1.05 (0.99 to 1.11) | 36.6% (33.6 to 39.4) |
+| disability | Y | 191 | 34.8% (28.7 to 40.9) | 1.38 (1.19 to 1.59) | 44.5% (37.2 to 51.9) |
+| imd band | 0-20% | 313 | 30.6% (26.4 to 35.5) | 1.04 (0.92 to 1.14) | 39.6% (33.8 to 44.7) |
+| imd band | 20-40% | 350 | 28.7% (24.3 to 33.6) | 1.10 (0.97 to 1.22) | 36.0% (30.8 to 40.9) |
+| imd band | 40-60% | 286 | 27.9% (23.2 to 32.6) | 1.11 (0.96 to 1.25) | 37.1% (31.1 to 42.4) |
+| imd band | 60-80% | 265 | 29.0% (24.2 to 34.1) | 1.17 (1.03 to 1.32) | 39.2% (33.0 to 45.5) |
+| imd band | 80-100% | 216 | 30.6% (25.1 to 36.4) | 1.03 (0.90 to 1.18) | 36.6% (30.5 to 42.6) |
+| imd band | not recorded | 45 | 35.4% (22.0 to 50.0) | 1.06 (0.79 to 1.40) | 35.6% (23.3 to 50.0) |
 
 | Attribute | Lowest and highest | Recall gap (points) |
 | --- | --- | --- |

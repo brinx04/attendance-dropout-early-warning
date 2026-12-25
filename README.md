@@ -1,11 +1,14 @@
 # Dropout early warning
 
+**[Try the live demo](https://attendance-dropout-warning-site.vercel.app)**: replay a real
+course week by week.
+
 **Which students can still be helped this week, and whom should staff contact first?**
 
 This project ranks university students by their chance of leaving in the next 28 days,
 then builds a weekly contact list of those who are still active. When staff could contact
-2% of students a week, it reached 29% of leavers before they went silent on a later course
-run (95% interval 28% to 32%). Contacting active students at random reached 17%.
+2% of students a week, it reached 36% of leavers before they went silent on a later course
+run (95% interval 34% to 39%). Contacting active students at random reached 20%.
 
 ![The same model scored correctly finds 27% leavers in its top tenth. Keeping students who already left makes it look like 96%.](docs/img/leakage.png)
 
@@ -18,8 +21,8 @@ in week 8, but nobody can help them any more.
 1. **Data as it was that morning.** Features for day T use only events dated before day T.
    A test deletes and scrambles everything later and requires identical features.
 2. **Risk.** Logistic regression on online activity, missed and late work, and marks.
-3. **Contact list.** The highest-risk students who were active in the last 7 days, with no
-   repeat contact for 4 weeks. Students who have gone silent get their own re-engage list.
+3. **Contact list.** The highest-risk students who were active in the last 7 days. Students
+   not contacted before come first. Repeats only get places that are left. Students who have gone silent get their own re-engage list.
 4. **Reasons.** Up to three signals in plain words, such as "8 days without activity
    (classmates: 2)". They describe what was seen. They are not causes.
 
@@ -29,15 +32,20 @@ Gender, age, disability and deprivation are never inputs. They are used to check
 
 Tested on the October 2014 course runs (2014J), trained only on earlier runs.
 
-![At 2% weekly capacity the planner reaches 29% of leavers before silence, risk ranking of all students 28%, random active students 17%, longest silent first 8%.](docs/img/planner.png)
+![At 2% weekly capacity the planner reaches 36% of leavers before silence, risk ranking of all students 39%, random active students 20%, longest silent first 25%.](docs/img/planner.png)
 
-- **Against random:** 12.0 points more leavers reached (10.1 to 14.3).
-- **Against the same risk score without the active-only rule:** only 1.7 points more (0.1 to
-  3.4). On the two development runs the gain was 10.1 and 9.5 points, so expect it to vary.
-- **Cost:** 9% of contacts left within 28 days, against 12% when silent students are
-  contacted too. About 73% of contacted students never withdrew.
-- **Boosted trees** did no better on the development runs and slightly better on 2014J. The
-  simpler model was kept, because it was chosen before 2014J was scored.
+- **Against random:** 16.7 points more leavers reached (14.8 to 18.8).
+- **The active-only rule did not hold up.** Ranking every enrolled student by the same risk
+  score reached 39%, which is 2.8 points more than the planner (1.2 to 4.4). On the two
+  development runs the planner was ahead by 5.5 and 6.0 points. The rule was fixed before
+  2014J was scored, so it was not changed afterwards.
+- **New students first** reached more leavers than repeating contacts after 4 weeks, which
+  gave 29% on 2014J. Random contacts follow the same rule, and rose from 17% to 20%.
+- **Cost:** a student contacted once, early, may need a second contact later. This data
+  cannot show what a second contact is worth. 6% of contacts left within 28 days, against 9%
+  with the old rule, and about 80% of contacted students never withdrew.
+- **Boosted trees** did no better on the development runs, but reached 2.6 points more leavers
+  on 2014J. The simpler model was kept, because it was chosen before 2014J was scored.
 - **Groups:** the model finds fewer of the women who leave than of the men (29% against 41%
   when flagging a tenth of students). It also underestimates risk for disabled students.
   See the [model card](docs/MODEL_CARD.md).
@@ -63,7 +71,7 @@ evidence from real trials is sobering:
 - A study of Wisconsin schools argues that targeting by school and district could work as
   well as individual risk scores
   ([Perdomo et al., 2025](https://doi.org/10.1145/3715275.3732175)). That is why a
-  course-average baseline is included here. It reached 19%.
+  course-average baseline is included here. It reached 29%.
 
 ## Run it
 

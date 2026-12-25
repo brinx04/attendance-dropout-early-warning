@@ -39,6 +39,9 @@ def gain(result):
 reach = {k: v["reached_before_silence"] for k, v in at_2.items()}
 random_gap = at_2["random, active only"]["planner_minus_this"]
 risk_gap = at_2["risk, all enrolled"]["planner_minus_this"]
+behind = {"value": -risk_gap["value"], "low": -risk_gap["high"], "high": -risk_gap["low"]}
+boosted_gap = at_2["boosted trees, active only"]["planner_minus_this"]
+old, new = (FINAL["planner"]["rules"][k] for k in ("repeat after 4 weeks", "new students first"))
 women, men = (groups["gender"]["groups"][g] for g in "FM")
 able, disabled = (groups["disability"]["groups"][g] for g in "NY")
 low, high = (f"{100 * reach[PLANNER][k]:.0f}%" for k in ("low", "high"))
@@ -49,11 +52,15 @@ CLAIMS = {
         f"(95% interval {low} to {high})",
         f"at random reached {value(reach['random, active only'])}%",
         f"{value(random_gap, 1)} points more leavers reached ({span(random_gap)})",
-        f"only {value(risk_gap, 1)} points more ({span(risk_gap)})",
-        f"the gain was {gain(DEV_J)} and {gain(DEV_B)} points",
-        f"{value(at_2[PLANNER]['left_within_28_days'])}% of contacts left within 28 days, "
-        f"against {value(at_2['risk, all enrolled']['left_within_28_days'])}%",
-        f"About {100 * (1 - at_2[PLANNER]['left_ever']['value']):.0f}% of contacted students",
+        f"reached {value(reach['risk, all enrolled'])}%, which is {value(behind, 1)} points more "
+        f"than the planner ({span(behind)})",
+        f"the planner was ahead by {gain(DEV_J)} and {gain(DEV_B)} points",
+        f"gave {value(old['planner'])}% on 2014J",
+        f"reached {-100 * boosted_gap['value']:.1f} points more leavers on 2014J",
+        f"rose from {value(old['random'])}% to {value(new['random'])}%",
+        f"{value(new['left_within_28_days'])}% of contacts left within 28 days, "
+        f"against {value(old['left_within_28_days'])}%",
+        f"about {100 * (1 - at_2[PLANNER]['left_ever']['value']):.0f}% of contacted students",
         f"({value(women['recall'])}% against {value(men['recall'])}%",
         f"included here. It reached {value(reach['course average, active only'])}%",
         f"finds {value(FINAL['leakage']['honest']['precision_top_10'])}% leavers",
@@ -65,6 +72,7 @@ CLAIMS = {
         full(weekly["recall"]),
         full(weekly["precision"]),
         full(reach[PLANNER]),
+        f"reached {value(behind, 1)} points more leavers",
         full(calibration["ece"], 4, 1, ""),
         full(calibration["observed_per_predicted"], 2, 1, ""),
         f"only {DEV_J['calibration'][SHIPPED]['observed_per_predicted']['value']:.2f} leavers",

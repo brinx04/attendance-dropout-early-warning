@@ -1,5 +1,7 @@
 # 4. Contact active students, list silent ones separately
 
+*The rule for repeats was later replaced: see [decision 6](0006-repeat-contacts.md).*
+
 **Question.** Staff can contact a fixed number of students each week. Whom first?
 
 **Decision.** Rank by risk, but offer weekly contacts only to students active in the

@@ -25,7 +25,7 @@ testing it there first.
 | --- | --- |
 | Recall when flagging the top 10% each week | 36.1% (34.1 to 37.9) |
 | Precision when flagging the top 10% each week | 10.5% (9.8 to 11.4) |
-| Leavers reached before silence, 2% weekly capacity | 29.4% (27.5 to 31.6) |
+| Leavers reached before silence, 2% weekly capacity | 36.3% (34.3 to 38.7) |
 | Calibration error | 0.0011 (0.0009 to 0.0024) |
 | Observed leavers per predicted leaver | 1.01 (0.96 to 1.06) |
 
@@ -61,4 +61,6 @@ data to do so. That is a decision for an institution and its students, not for a
 - Some students are in both training and test data, on different courses or attempts.
 - With activity data 7 days late, the planner must be told about the delay. Otherwise every
   student looks silent and nobody is contacted.
+- Contacting only active students helped on both development runs but not on 2014J, where
+  ranking every enrolled student reached 2.8 points more leavers before silence.
 - It has not been tested with real contacts. It cannot say whether contact helps.

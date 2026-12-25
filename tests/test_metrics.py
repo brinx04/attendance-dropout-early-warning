@@ -1,6 +1,6 @@
 import numpy as np
 import polars as pl
-from sklearn.metrics import average_precision_score
+from sklearn.metrics import average_precision_score, roc_auc_score
 
 from early_warning.metrics import calibration, ranked, student_weights, weekly_ranking
 
@@ -10,6 +10,7 @@ def test_matches_sklearn_and_hand_counts():
     y, s = rng.random(500) < 0.2, rng.random(500)
     out = ranked(y, s, np.ones((1, 500)), 0.1)
     assert np.isclose(out["auprc"][0], average_precision_score(y, s))
+    assert np.isclose(out["auc"][0], roc_auc_score(y, s))
     top = np.argsort(-s)[:50]
     assert out["flagged"][0] == 50 and out["caught"][0] == y[top].sum()
 
@@ -19,6 +20,7 @@ def test_weights_equal_repeating_rows():
     y, s, w = rng.random(200) < 0.3, rng.random(200), rng.integers(0, 4, 200)
     out = ranked(y, s, w[None, :].astype(float), 0.1)
     assert np.isclose(out["auprc"][0], average_precision_score(y, s, sample_weight=w), atol=0.02)
+    assert np.isclose(out["auc"][0], roc_auc_score(y, s, sample_weight=w))
 
 
 def test_resampling_moves_a_student_as_a_block():

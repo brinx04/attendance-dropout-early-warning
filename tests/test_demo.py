@@ -41,7 +41,8 @@ def python_plan(rows, score, capacity):
         i = at["i"].to_numpy()
         eids = at["eid"].to_list()
         resting = np.array([week - last.get(e, -99) < 4 for e in eids])
-        chosen = plan_week(score[i], state[i] == CONTACT, resting, capacity)
+        before = np.array([e in last for e in eids])
+        chosen = plan_week(score[i], state[i] == CONTACT, resting, capacity, before)
         contacts.append([eids[c] for c in chosen])
         last |= dict.fromkeys(contacts[-1], week)
         for c in chosen:

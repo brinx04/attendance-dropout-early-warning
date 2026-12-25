@@ -384,7 +384,8 @@ decision. Settings were chosen on 2013J and 2014B only.
 ## What did not help
 
 - **Boosted trees** were worse than logistic regression on 2013J and level on 2014B, so logistic
-  regression was chosen. On 2014J boosted trees ranked slightly better. The choice was not changed
+  regression was chosen. On 2014J boosted trees ranked slightly better and reached
+  more leavers in time. The choice was not changed
   after seeing that.
 - **Classmate comparisons as inputs** made no difference on the development runs and a small
   improvement on 2014J. They are used in the explanations and the re-engage list.

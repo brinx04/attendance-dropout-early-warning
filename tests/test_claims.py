@@ -48,6 +48,32 @@ low, high = (f"{100 * reach[PLANNER][k]:.0f}%" for k in ("low", "high"))
 leak = FINAL["leakage"]
 kept = leak["students who already left are kept"]
 
+SEQUENCE = {
+    run: json.loads((ROOT / f"results/sequence-{run}.json").read_text(encoding="utf-8"))["models"]
+    for run in ("dev-2013J", "dev-2014B", "final-2014J")
+}
+
+
+def network_row(run, measure):
+    """One row of the table in decision 7."""
+    models = SEQUENCE[run]
+    ours, theirs = models[SHIPPED][measure], models["sequence model (GRU)"][measure]
+    d = theirs["minus_shipped"]
+    if measure == "auc":
+        gap = f"{d['value']:+.3f} ({d['low']:+.3f} to {d['high']:+.3f})"
+        return f"| {ours['value']:.3f} | {theirs['value']:.3f} | {gap} |"
+    gap = " to ".join(f"{100 * d[k]:+.1f}" for k in ("low", "high"))
+    return f"| {value(ours, 1)}% | {value(theirs, 1)}% | {100 * d['value']:+.1f} points ({gap}) |"
+
+
+def network(run, measure, digits=1):
+    return value(SEQUENCE[run]["sequence model (GRU)"][measure], digits)
+
+
+final_gain = SEQUENCE["final-2014J"]["sequence model (GRU)"]["reached_before_silence"][
+    "minus_shipped"
+]
+
 CLAIMS = {
     "README.md": [
         f"it reached {value(reach[PLANNER])}% of leavers",
@@ -63,11 +89,34 @@ CLAIMS = {
         f"{value(new['left_within_28_days'])}% of contacts left within 28 days, "
         f"against {value(old['left_within_28_days'])}%",
         f"about {100 * (1 - at_2[PLANNER]['left_ever']['value']):.0f}% of contacted students",
+        *(
+            f"{network(run, 'reached_before_silence', 1)}% against "
+            f"{value(SEQUENCE[run][SHIPPED]['reached_before_silence'], 1)}% on {run[4:]}"
+            for run in ("dev-2013J", "dev-2014B")
+        ),
+        f"it reached {network('final-2014J', 'reached_before_silence', 1)}%, "
+        f"{value(final_gain, 1)} points more than the shipped model ({span(final_gain)})",
         f"({value(women['recall'])}% against {value(men['recall'])}%",
         f"included here. It reached {value(reach['course average, active only'])}%",
         f"finds {value(FINAL['leakage']['honest']['precision_top_10'])}% leavers",
         "look like "
         + value(FINAL["leakage"]["students who already left are kept"]["precision_top_10"]),
+    ],
+    "docs/decisions/0007-sequence-model.md": [
+        network_row(run, measure)
+        for measure in ("reached_before_silence", "auc")
+        for run in ("dev-2013J", "dev-2014B")
+    ]
+    + [
+        f"reached {network('final-2014J', 'reached_before_silence', 1)}% of leavers against "
+        f"{value(reach[PLANNER], 1)}%, a gain of {full(final_gain, unit=' points')}",
+        "Boosted trees gained "
+        + full(
+            SEQUENCE["final-2014J"]["boosted trees (+ classmates)"]["reached_before_silence"][
+                "minus_shipped"
+            ],
+            unit=" points",
+        ),
     ],
     "docs/MODEL_CARD.md": [
         f"{FINAL['split']['training_student_weeks']:,} student-weeks",

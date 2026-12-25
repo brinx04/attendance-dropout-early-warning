@@ -61,9 +61,9 @@ def fit_shipped(t: Tables) -> tuple[Logistic, pl.DataFrame]:
 
 
 def rounded(value):
-    """Ten significant digits. Beyond that, results depend on how many threads did the sums."""
+    """Eight decimals. Weights fitted with different thread counts differ by about 1e-11."""
     if isinstance(value, float):
-        return float(f"{value:.10g}")
+        return round(value, 8)
     if isinstance(value, dict):
         return {k: rounded(v) for k, v in value.items()}
     return [rounded(v) for v in value] if isinstance(value, list | tuple) else value

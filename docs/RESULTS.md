@@ -168,7 +168,21 @@ Groups with fewer than 50 leavers are shown but left out of the gaps.
 
 ## Speed
 
-Not measured yet.
+Building the first version's four features for all 32,500 enrolments (1,072,500 student-weeks), with identical output. Median of 3 runs before and 5 after. Commit `0885984`, 2026-12-25.
+
+| Version | Median | All runs (s) |
+| --- | --- | --- |
+| Per-student loops (first version) | 13.4 s | [13.392, 13.864, 13.408] |
+| Column operations | 0.084 s | [0.11, 0.087, 0.078, 0.084, 0.082] |
+
+All current features for all 27 decision weeks take 1.1 s (median of 5).
+
+`POST /plan` with 250 students per request, 4 clients and one server process on one machine, 400 requests per run. Median of 5 runs, with the lowest and highest run in brackets.
+
+| Version | Commit | Median ms | 95th percentile ms | Requests per second | Errors |
+| --- | --- | --- | --- | --- | --- |
+| Before: a thread per request, 20 polars threads | `e0423a4`, 2026-12-25 | 34 (29 to 35) | 46 (42 to 48) | 115 (112 to 130) | 0 |
+| After: one request at a time, one polars thread | `0885984`, 2026-12-25 | 29 (28 to 29) | 31 (30 to 32) | 138 (136 to 140) | 0 |
 
 ## Development run: 2013J
 

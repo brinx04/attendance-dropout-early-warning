@@ -1,4 +1,4 @@
-"""Command line: `early-warning evaluate dev` or `early-warning evaluate final`."""
+"""Command line. `early-warning all` goes from raw data to every table and chart."""
 
 from __future__ import annotations
 
@@ -24,18 +24,27 @@ def main() -> None:
     commands.add_parser("download", help="fetch and check the data")
     ev = commands.add_parser("evaluate", help="score one or more held-out course runs")
     ev.add_argument("which", choices=["dev", "final", "all"])
+    commands.add_parser("report", help="rebuild docs/RESULTS.md and the charts")
+    commands.add_parser("all", help="download, evaluate every run, and write the report")
     args = parser.parse_args()
 
-    from early_warning.data import download
+    if args.command != "report":
+        from early_warning.data import download
 
-    download()
-    if args.command == "evaluate":
-        splits = {"dev": DEV, "final": (FINAL,), "all": (*DEV, FINAL)}[args.which]
+        download()
+    if args.command in ("evaluate", "all"):
+        which = getattr(args, "which", "all")
+        splits = {"dev": DEV, "final": (FINAL,), "all": (*DEV, FINAL)}[which]
         # Share the cores, so parallel runs do not fight over them.
         os.environ.setdefault("OMP_NUM_THREADS", str(max(1, (os.cpu_count() or 2) // 4)))
         with ProcessPoolExecutor(max_workers=2) as pool:
             for line in pool.map(_evaluate, splits):
                 print(line, flush=True)
+    if args.command in ("report", "all"):
+        from early_warning.report import write_report
+
+        write_report()
+        print("docs/RESULTS.md")
 
 
 if __name__ == "__main__":

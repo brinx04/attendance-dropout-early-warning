@@ -21,7 +21,7 @@ DEMO_COURSE = "EEE"
 CODES = {"contact": "c", "wait": "w", "re-engage": "r"}
 
 
-def replay_data(rows: pl.DataFrame, model: Logistic) -> dict:
+def replay_data(rows: pl.DataFrame, model: Logistic, activity: pl.DataFrame) -> dict:
     """One course, week by week, with new ids and no personal details.
 
     Weekly lists are sorted by risk, so the page needs no scoring of its own.
@@ -31,6 +31,11 @@ def replay_data(rows: pl.DataFrame, model: Logistic) -> dict:
     index = {int(e): i for i, e in enumerate(shuffled)}
     people = {r["eid"]: r for r in rows.unique("eid").iter_rows(named=True)}
     reasons, weeks = {}, []
+    # Active days in each week of the course, week 1 first, as one digit a week.
+    days = activity.filter(pl.col("eid").is_in(eids.implode()) & (pl.col("day") >= 0))
+    active = np.zeros((len(eids), days["day"].max() // 7 + 1), dtype=int)
+    for eid, day in days.select("eid", "day").unique().iter_rows():
+        active[index[eid], day // 7] += 1
     for (week,), now in rows.sort("week", "eid").group_by("week", maintain_order=True):
         p = model.predict(now)
         order = np.argsort(-p, kind="stable")
@@ -49,6 +54,7 @@ def replay_data(rows: pl.DataFrame, model: Logistic) -> dict:
         "course": f"{rows['module'][0]} {rows['run'][0]}",
         "left": [people[int(e)]["left"] for e in shuffled],
         "last_active": [people[int(e)]["last_active"] for e in shuffled],
+        "active_days": ["".join(map(str, a)) for a in active],
         "reasons": list(reasons),
         "weeks": weeks,
     }
@@ -76,10 +82,11 @@ def write_json(path: Path, value: dict, **options) -> Path:
 
 
 def export() -> list[Path]:
-    model, test = fit_shipped(load())
+    tables = load()
+    model, test = fit_shipped(tables)
     about = {"trained_on": FINAL.train, "target": "leaves within 28 days", **model.to_dict()}
     course = test.filter(pl.col("module") == DEMO_COURSE)
     return [
         write_json(MODEL, rounded(about), indent=1),
-        write_json(REPLAY, replay_data(course, model), separators=(",", ":")),
+        write_json(REPLAY, replay_data(course, model, tables.activity), separators=(",", ":")),
     ]

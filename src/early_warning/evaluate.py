@@ -211,12 +211,15 @@ def leakage_results(t: Tables, split: Split) -> dict:
         ranking = weekly_ranking(test, {"m": p}, [LEAKAGE_DAY // 7], draws=DRAWS)["m"]
         w = student_weights(test["student"].to_numpy(), 200)
         y = test["leaves_soon"].to_numpy()
+        flagged = test[np.argsort(-p, kind="stable")[: int(0.10 * test.height)]]
+        gone = (flagged["left"] < LEAKAGE_DAY).fill_null(False)
         auc = np.array([roc_auc_score(y, p, sample_weight=row) for row in w])
         return {
             "test_students": test.height,
             "withdraw_rate": float(y.mean()),
             "auc": interval(auc),
             "precision_top_10": interval(ranking["precision"]),
+            "already_left_top_10": float(gone.mean()),
         }
 
     honest, departed = table(False, False), table(True, False)
